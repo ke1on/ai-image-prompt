@@ -1,0 +1,21 @@
+README.en.md
+  s_8c9ff4100aca16::t_e54bf0b2ed4991 1-95
+README.md
+  s_8c9ff4100aca16::t_e54bf0b2ed4991 3-4
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "f28255b96ebe34fa92ee4cecc7741929948d1d92",
+  "prompts": {},
+  "sessions": {
+    "s_8c9ff4100aca16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2473d-ac08-7612-a332-e5b4afd6c84b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
