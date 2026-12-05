@@ -68,7 +68,7 @@ flowchart TD
 
 *记得改SKILL里我写死的xp系统 ;D*
 
-> 人设：成年only fans 色情博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
+> 人设：成年only fans 博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
 
 ## 速度记录
 
