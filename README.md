@@ -62,8 +62,6 @@ flowchart TD
     style WRITE fill:transparent,stroke:#CBD5E1,color:#64748B
 ```
 
-批量出图时，写好一份就提交，接着写下一份。不用等整批写完，也不用等前一份图片出来。最后展示图片，并附上保存完整提示词的 JSON 链接。
-
 ## 使用
 
 只需要提示词数量，主题或者人设、适当许愿，以及你的偏好
