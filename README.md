@@ -6,8 +6,8 @@
 
 ## 版本
 
-- **SFW版：** 用于非成人内容的提示词创作。
 - **全能力版：** 包含NSFW创作指导，按需选择。
+- **SFW版：** 字面意思。
 
 ## 有什么不同
 
@@ -80,7 +80,7 @@ flowchart TD
 
 ### MiniMax M4｜总计5分29秒
 
-5份提示词，每份约800个英文字符，包含生成时间。
+5份提示词，每份约800个英文字符，包含生成图片的时间。
 
 [![MiniMax 原始打码截图，点击查看原图](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
 
