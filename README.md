@@ -8,16 +8,16 @@
 
 ## 版本
 
-- **[全能力版](full/ai-image-prompt/)：** 包含NSFW创作指导，按需选择。
-- **[SFW版](sfw/ai-image-prompt-sfw/)：** 字面意思。
+- **[全能力版](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/)：** 包含NSFW创作指导，按需选择。
+- **[SFW版](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/)：** 字面意思。
 
-本次发布包含提示词写作、履历工具，以及基于 MOSS-Image 的本地 ComfyUI 出图流程。默认只写词；明确要求出图时，先检查配置状态，未配置则报告所需资料并结束，由用户选择下一步。
+**默认只写词。** 需要时，也可以搭配本地 ComfyUI，用配套的 MOSS-Image 工作流直接出图。
 
 ### 安装
 
-下载本仓库，选择上方任一版本，将对应的整个 Skill 文件夹放入所用 Agent 的技能目录。请保留整个目录结构，包括 `SKILL.md`、`references/`、`scripts/`、`assets/` 和 `data/`；初始空履历位于 `data/prompt_history.json`，不要只复制主文档。
+[下载本仓库](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip)，选择上方任一版本，将对应的**整个 Skill 文件夹**放入所用 Agent 的技能目录。保留文件夹结构，不要只复制 `SKILL.md`。
 
-履历工具需要 Python 3.10 或更高版本，无第三方 Python 依赖。可选的本地出图流程还需要 ComfyUI、MOSS 配套模型和指定的四步加速 LoRA，Python 依赖见所选版本的 `scripts/requirements.txt`；首次配置时按 `references/CONFIG_PENDING.md` 提示处理。通过所选版本的技能名称调用，也可以直接请 Agent 读取其 `SKILL.md` 并按它写词。
+通过所选版本的技能名称调用，也可以直接请 Agent 读取它的 `SKILL.md`。履历工具需要 Python 3.10+，不需要第三方 Python 依赖；本地出图的额外准备见后文。
 
 ## 有什么不同
 
@@ -39,30 +39,26 @@
 
 ## 工作流程
 
-大体如下
+默认只写词，不读取生图文档、不检查生成环境。明确要求出图时，先按配置文件名判断是否就绪，再读取对应文档。
 
 ```mermaid
 flowchart TD
-    A(["用户需求"]):::entry
-    subgraph WRITE["提示词创作"]
-        B["读取近期履历<br/>构思画面 → 写词 → 整体检查"]:::process
-        C["完整提示词"]:::prompt
-        B --> C
-    end
-    A --> B
-    C -. "记录本次构思" .-> H[("履历工具")]:::history
-    C --> D{"是否需要跑图？"}:::decision
-    D -- "仅写词" --> E(["展示提示词"]):::output
-    D -- "需要跑图" --> F["提交完整提示词<br/>调用生成脚本"]:::process
-    F --> G(["展示图片<br/>附本批次 JSON 链接"]):::output
+    A(["用户需求"]):::entry --> B{"明确要求出图？"}:::decision
+    B -- "否，默认只写词" --> C["构思画面 → 写词 → 整体检查"]:::process
+    C --> D(["展示完整提示词"]):::output
+    B -- "是" --> E{"配置是否就绪？"}:::decision
+    E -- "未就绪" --> F["读取配置表<br/>报告必需资料与可选推荐<br/>结束，交由用户选择"]:::pending
+    E -- "已就绪" --> G["读取 IMAGE 脚本说明书<br/>构思画面 → 写词 → 整体检查"]:::process
+    G --> H["提交完整提示词<br/>脚本执行生成"]:::process
+    H --> I(["展示图片<br/>附完整提示词批次 JSON 链接"]):::output
     classDef entry fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2px
     classDef process fill:#F1F5F9,stroke:#94A3B8,color:#1E293B
-    classDef prompt fill:#DBEAFE,stroke:#3B82F6,color:#1E3A8A,stroke-width:2px
-    classDef history fill:#F3E8FF,stroke:#A78BFA,color:#581C87
     classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F
+    classDef pending fill:#FFF7ED,stroke:#FB923C,color:#9A3412
     classDef output fill:#DCFCE7,stroke:#22C55E,color:#14532D,stroke-width:2px
-    style WRITE fill:transparent,stroke:#CBD5E1,color:#64748B
 ```
+
+履历工具用于记录近期构思，供之后创作时参考。
 
 ## 使用
 
@@ -72,7 +68,67 @@ flowchart TD
 
 > 人设：成年only fans 博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
 
-## 速度记录
+## MOSS-Image 本地出图
+
+本 SKILL 有配套的 **MOSS-Image 工作流与本地 ComfyUI 生成流程**。
+
+诸君瞩目一下这张图片，可以看到我的生成速度非常的哇塞，而我的配置只是简单的 **RTX 3070 Ti，8GB 显存**，跑的分辨率还是 **1184 × 1776（约 210 万像素，工作流的 2MP 档）**。
+
+![作者 RTX 3070 Ti 8GB 本机生成耗时记录](assets/moss-generation-speed.png)
+
+**同一提示词复用编码缓存后，采样约 6 秒一张。**
+
+### 首次出图，需要准备什么？
+
+这个工作流基于 **MOSS-Image**。先有能使用 MOSS 的本地 ComfyUI，再把这些信息告诉 Agent：
+
+- **ComfyUI 在哪里**：安装位置；使用的地址不是默认本地地址时，也请说明。
+- **MOSS 基础模型在哪里**：UNet、文本编码器、VAE 的实际位置。配套模型由你自行准备，仓库不附带模型权重。
+- **指定加速 LoRA 是否已安装、放在哪里**：[MOSS-SFT-Distill-4stepv3](https://civitai.red/models/3006599/moss-image-turbo-loras?modelVersionId=3501275)，版本 ID **3501275**，推荐强度 **1.0**。页面有很多版本，注意选这个。
+
+模型目录和运行中的 ComfyUI 可以分开，别把**模型位置**与**图片保存位置**混为一谈。
+
+首次直接请求出图，如果还没配置好，Agent 会先报告“环境未配置”，告诉你缺什么，然后停下来。你可以提供路径并让它配置，也可以先准备模型，或者继续只写词；它不会顺势扫描磁盘、安装或替你启动配置。
+
+确认让 Agent 配置后，它会备份原版，将脚本和工作流适配到你的本机环境；实际完成后才标记为就绪。具体配置交给 [配置表](https://github.com/ke1on/ai-image-prompt/blob/main/full/ai-image-prompt/references/CONFIG_PENDING.md)，SFW 版使用自己目录内的同名文件。
+
+### 风格 LoRA 自选，顺便打个广告 ;D
+
+
+| 风格 | 作者使用的版本 | 推荐强度 |
+| --- | --- | --- |
+| [生命力写真 Vibrant](https://civitai.red/models/3056073/vibrant-photography-style-or-style) | natural | 0.6 |
+| [空気感写真 Airy](https://civitai.red/models/3012984/airy-photography-style-or-style) | step0003200 | 0.8 |
+
+**风格 LoRA 可选，不是必装。** 不选就不启用；四步加速 LoRA 则是这套流程需要的。
+
+<details>
+<summary>展开：我的实测配置与默认参数</summary>
+
+| 项目 | 作者使用的配置 |
+| --- | --- |
+| 显卡 | RTX 3070 Ti，8GB 显存 |
+| UNet | `moss_image_sft_int8_convrot.safetensors` |
+| 文本编码器 | `qwen3.5_9b_int8_convrot.safetensors`，类型 `moss_image` |
+| VAE | `flux2-vae.safetensors` |
+| 加速 | MOSS-SFT-Distill-4stepv3，强度 1.0 |
+| 风格 | natural 0.6 ＋ Airy step0003200 0.8 |
+| 采样 | Euler / simple，4 步，CFG 1 |
+| 尺寸 | 2:3，1184 × 1776，共 2,102,784 像素 |
+| 张数 | 默认每份提示词两张，独立 seed，可调整 |
+| 胶片噪点 | 默认开启，可关闭 |
+
+这是我的实测组合，基础模型的文件名和目录不要求与你的一模一样。分辨率、张数等可按需调整，完整选项见所选版本的 `references/PARAMETERS.md`。
+
+</details>
+
+图片保存到你实际运行的 ComfyUI 的 `output` 下，默认再按 `image/moss/日期` 分类；这是我的个人习惯，首次配置时会告知你，没有异议就沿用。
+
+出图时会在 Skill 的 `data/prompt_batches/` 保留完整提示词批次 JSON，方便回看和复用，长期使用会逐渐积累。**只写词不会生成这些出图批次文件**；
+
+云端 ComfyUI 请自行适配，这里提供的是本地流程。都用云端了，这点折腾想必难不倒诸君。
+
+## 写词速度记录
 
 其实这个还是看api提供方的速度，目前来看，DeepSeek > Minimax m4 ≈ Doubao2.1 pro
 
@@ -86,9 +142,18 @@ flowchart TD
 
 [![DeepSeek 原始打码截图，点击查看原图](assets/deepseek-record-preview.png)](assets/deepseek-record-original.png)
 
-### MiniMax M4｜总计5分29秒
+### MiniMax M4｜总计5分29秒（含出图）
 
 5份提示词，每份约800个英文字符，包含生成图片的时间。
 
 [![MiniMax 原始打码截图，点击查看原图](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
 
+## 寄语与致谢
+
+### Codex 想说的话
+
+让工具替你省事，把审美留在自己手里。希望你用这份 Skill 做出自己想看的画面，也愿意按自己的喜好继续修改它。至于 xp，记得换成自己的 ;D
+
+### 作者致谢
+
+GPT你不要倒闭了啊QwQ
