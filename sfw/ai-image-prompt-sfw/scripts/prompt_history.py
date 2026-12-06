@@ -10,7 +10,7 @@
 约定：
 - stdin 读一个 JSON：对象 / 字符串 / 数字 / 布尔，或它们组成的数组
 - 内容原样存进「内容」；顶层自带的 序号/时间 会被忽略，由脚本分配
-- 履历文件固定在 skill 根目录 prompt_history.json（与工作区、当前目录无关）
+- 履历文件固定在 skill 的 data/prompt_history.json（与工作区、当前目录无关）
 - 只保留最近 15 条；读取直接用 Read 工具打开该 JSON，不提供 show 命令
 """
 
@@ -23,7 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 HISTORY_LIMIT = 15
-HISTORY_FILE = Path(__file__).resolve().parent.parent / "prompt_history.json"
+HISTORY_FILE = Path(__file__).resolve().parent.parent / "data" / "prompt_history.json"
 _RESERVED_KEYS = ("序号", "时间")
 
 

@@ -11,13 +11,13 @@
 - **[全能力版](full/ai-image-prompt/)：** 包含NSFW创作指导，按需选择。
 - **[SFW版](sfw/ai-image-prompt-sfw/)：** 字面意思。
 
-本次发布仅包含提示词写作与履历工具，不包含本地出图功能。下方流程图中的出图部分为完整工作流程的说明。
+本次发布包含提示词写作、履历工具，以及基于 MOSS-Image 的本地 ComfyUI 出图流程。默认只写词；明确要求出图时，先检查配置状态，未配置则报告所需资料并结束，由用户选择下一步。
 
 ### 安装
 
-下载本仓库，选择上方任一版本，将对应的整个 Skill 文件夹放入所用 Agent 的技能目录。请保留文件夹中的 `SKILL.md`、`scripts/` 和初始空履历 `prompt_history.json`，不要只复制主文档。
+下载本仓库，选择上方任一版本，将对应的整个 Skill 文件夹放入所用 Agent 的技能目录。请保留整个目录结构，包括 `SKILL.md`、`references/`、`scripts/`、`assets/` 和 `data/`；初始空履历位于 `data/prompt_history.json`，不要只复制主文档。
 
-履历工具需要 Python 3.10 或更高版本，无第三方 Python 依赖。通过所选版本的技能名称调用，也可以直接请 Agent 读取其 `SKILL.md` 并按它写词。
+履历工具需要 Python 3.10 或更高版本，无第三方 Python 依赖。可选的本地出图流程还需要 ComfyUI、MOSS 配套模型和指定的四步加速 LoRA，Python 依赖见所选版本的 `scripts/requirements.txt`；首次配置时按 `references/CONFIG_PENDING.md` 提示处理。通过所选版本的技能名称调用，也可以直接请 Agent 读取其 `SKILL.md` 并按它写词。
 
 ## 有什么不同
 

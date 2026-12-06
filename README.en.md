@@ -11,13 +11,13 @@ It writes natural-language prompts for image models such as [MOSS-Image](https:/
 - **[Full version](full/ai-image-prompt/):** Includes NSFW creative guidance. Pick what suits you.
 - **[SFW version](sfw/ai-image-prompt-sfw/):** Exactly what it says on the tin.
 
-This release includes prompt writing and the history helper only. Local image generation is not included. The generation branch in the diagram below illustrates the complete workflow.
+This release includes prompt writing, the history helper, and a local ComfyUI generation workflow based on MOSS-Image. It writes prompts by default. When image generation is explicitly requested, it checks the configuration status first; if setup is incomplete, it reports what is needed and stops so the user can choose the next step.
 
 ### Installation
 
-Download this repository, choose either version above, and place its entire Skill folder in your agent's skills directory. Keep `SKILL.md`, `scripts/`, and the initially empty `prompt_history.json` together; don't just copy the main document.
+Download this repository, choose either version above, and place its entire Skill folder in your agent's skills directory. Keep the entire folder structure, including `SKILL.md`, `references/`, `scripts/`, `assets/`, and `data/`. The initially empty history is at `data/prompt_history.json`; don't just copy the main document.
 
-The history helper requires Python 3.10 or later, with no third-party Python dependencies. Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md` and use it to write prompts.
+The history helper requires Python 3.10 or later, with no third-party Python dependencies. Optional local generation also requires ComfyUI, the MOSS models, and the specified four-step acceleration LoRA. Python dependencies are listed in the selected version's `scripts/requirements.txt`; follow `references/CONFIG_PENDING.md` for initial setup. Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md` and use it to write prompts.
 
 ## What's different?
 
