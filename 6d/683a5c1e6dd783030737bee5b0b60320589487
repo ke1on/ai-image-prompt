@@ -1,0 +1,67 @@
+sfw/ai-image-prompt-sfw/data/prompt_history.json
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-5
+full/ai-image-prompt/references/IMAGE.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-39
+full/ai-image-prompt/references/CONFIG_PENDING.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-124
+full/ai-image-prompt/scripts/requirements.txt
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1
+full/ai-image-prompt/SKILL.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 3,111,116-124
+  s_8c9ff4100aca16::t_2a690ae30881a3 125
+README.en.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 14,18,20
+full/ai-image-prompt/assets/template_workflow_moss4.json
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-158
+full/ai-image-prompt/scripts/prompt_history.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 13,26
+README.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 14,18,20
+sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-124
+sfw/ai-image-prompt-sfw/references/IMAGE.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-39
+sfw/ai-image-prompt-sfw/scripts/prompt_history.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 13,26
+sfw/ai-image-prompt-sfw/scripts/receive_prompts.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-348
+sfw/ai-image-prompt-sfw/scripts/requirements.txt
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1
+sfw/ai-image-prompt-sfw/references/PARAMETERS.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-79
+sfw/ai-image-prompt-sfw/SKILL.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 3,93,98-106
+  s_8c9ff4100aca16::t_19d61ccd745658 107
+full/ai-image-prompt/references/PARAMETERS.md
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-79
+full/ai-image-prompt/scripts/run_moss.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-367
+sfw/ai-image-prompt-sfw/assets/template_workflow_moss4.json
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-158
+sfw/ai-image-prompt-sfw/scripts/run_moss.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-367
+full/ai-image-prompt/scripts/receive_prompts.py
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-348
+full/ai-image-prompt/data/prompt_history.json
+  s_8c9ff4100aca16::t_b0e449802c9b4c 1-5
+full/ai-image-prompt/LICENSE
+  s_8c9ff4100aca16::t_4d82b514fba51d 1-21
+sfw/ai-image-prompt-sfw/LICENSE
+  s_8c9ff4100aca16::t_474a5fbb2358d5 1-21
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "6d683a5c1e6dd783030737bee5b0b60320589487",
+  "prompts": {},
+  "sessions": {
+    "s_8c9ff4100aca16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2473d-ac08-7612-a332-e5b4afd6c84b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
