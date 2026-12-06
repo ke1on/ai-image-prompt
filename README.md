@@ -2,7 +2,7 @@
 
 中文 | [English](README.en.md)
 
-一个通用的AI生图提示词写作SKILL。
+一个通用的AI生图提示词写作SKILL，配套提供基于 **MOSS-Image + 本地 ComfyUI** 的图片生成流程。
 
 可为 [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md)、[Krea 2](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md)、[Z-Image](https://github.com/Tongyi-MAI/Z-Image)、[Qwen-Image](https://huggingface.co/Qwen/Qwen-Image-2.1)、[FLUX](https://bfl.ai/blog/flux-3-1)、[MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)、[GPT Image](https://developers.openai.com/api/docs/guides/image-generation)、[Nano Banana](https://deepmind.google/models/gemini-image/flash/)、[Seedream](https://seed.bytedance.com/en/seedream5_5) 等生图模型编写自然语言提示词。
 
