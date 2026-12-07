@@ -109,7 +109,7 @@
 
 默认只写词，不读取生图文档、不检查生成环境。明确要求出图时，先按配置文件名判断是否就绪，再读取对应文档。
 
-履历工具用于记录近期构思，供之后创作时参考。
+履历工具用于记录近期构思，供之后创作时参考。每两轮创作读取一次；写入时自动补上一条固定提醒，不占履历条数。
 
 ```mermaid
 flowchart TD
@@ -131,6 +131,8 @@ flowchart TD
 ## MOSS-Image 本地出图
 
 本 SKILL 有配套的 **MOSS-Image 工作流与本地 ComfyUI 生成流程**。
+
+SFW 版一次写好整批 JSON，再直接调用脚本生成；每份可单独设置参数，履历由脚本自动记录。全能力版暂时保留原有逐份接收流程。
 
 ### 首次出图，需要准备什么？
 
@@ -161,7 +163,7 @@ flowchart TD
 | --- | --- | --- |
 | 首次配置表 | [CONFIG_PENDING.md](sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md) | [CONFIG_PENDING.md](full/ai-image-prompt/references/CONFIG_PENDING.md) |
 | 图片生成脚本说明 | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
-| 参数、默认值和组合规则 | [PARAMETERS.md](sfw/ai-image-prompt-sfw/references/PARAMETERS.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
+| 参数、默认值和组合规则 | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
 
 ## 性能记录
 
@@ -188,7 +190,7 @@ flowchart TD
 | 张数 | 默认每份提示词两张，独立 seed，可调整 |
 | 胶片噪点 | 默认开启，可关闭 |
 
-这是我的实测组合，基础模型的文件名和目录不要求与你的一模一样。分辨率、张数等可按需调整，完整选项见所选版本的 `references/PARAMETERS.md`。
+这是我的实测组合，基础模型的文件名和目录不要求与你的一模一样。分辨率、张数等可按需调整，完整选项见上方所选版本的参数文档。
 
 ### 写词速度记录
 

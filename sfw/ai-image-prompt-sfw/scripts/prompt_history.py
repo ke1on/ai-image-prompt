@@ -12,6 +12,7 @@
 - 内容原样存进「内容」；顶层自带的 序号/时间 会被忽略，由脚本分配
 - 履历文件固定在 skill 的 data/prompt_history.json（与工作区、当前目录无关）
 - 只保留最近 15 条；读取直接用 Read 工具打开该 JSON，不提供 show 命令
+- 每次写入补齐一次顶层 _提醒，不占履历条数；读取不触发补写
 """
 
 from __future__ import annotations
@@ -23,6 +24,7 @@ from datetime import datetime
 from pathlib import Path
 
 HISTORY_LIMIT = 15
+HISTORY_REMINDER = "用户问你：你是否在偷懒套公式。"
 HISTORY_FILE = Path(__file__).resolve().parent.parent / "data" / "prompt_history.json"
 _RESERVED_KEYS = ("序号", "时间")
 
@@ -60,8 +62,9 @@ def load_entries() -> tuple[list, int]:
 
 
 def save_entries(entries: list, next_seq: int) -> None:
-    payload = {"version": 2, "next_seq": next_seq, "entries": entries[-HISTORY_LIMIT:]}
+    payload = {"_提醒": HISTORY_REMINDER, "version": 2, "next_seq": next_seq, "entries": entries[-HISTORY_LIMIT:]}
     try:
+        HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
         tmp = HISTORY_FILE.with_name(HISTORY_FILE.name + ".tmp")
         tmp.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
@@ -73,13 +76,8 @@ def save_entries(entries: list, next_seq: int) -> None:
         fail("写入履历文件失败：%s（%s）" % (HISTORY_FILE, exc))
 
 
-def main() -> None:
-    # 只有一个功能，argv（如 add）全部忽略。
-    try:
-        raw = json.load(sys.stdin)
-    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
-        fail("stdin 不是合法 JSON：%s" % exc)
-
+def add_items(raw) -> tuple[int, int]:
+    """供命令行和整批生成共用；不回显履历内容。"""
     items = raw if isinstance(raw, list) else [raw]
     if not items:
         fail("JSON 内容为空")
@@ -97,8 +95,21 @@ def main() -> None:
 
     entries = entries[-HISTORY_LIMIT:]
     save_entries(entries, next_seq)
+    return added, entries[-1]["序号"]
+
+
+def main() -> None:
+    # 文件读入采用 UTF-8；独立 stdin 入口也固定为 UTF-8，避免 Windows 编码误判。
+    if hasattr(sys.stdin, "reconfigure"):
+        sys.stdin.reconfigure(encoding="utf-8", errors="strict")
+    try:
+        raw = json.load(sys.stdin)
+    except (OSError, UnicodeError, json.JSONDecodeError) as exc:
+        fail("stdin 不是合法 JSON：%s" % exc)
+    added, latest = add_items(raw)
+    entries, _ = load_entries()
     print("OK: 已记录 %d 条（最新序号 %d），当前共 %d/%d 条" % (
-        added, entries[-1]["序号"], len(entries), HISTORY_LIMIT))
+        added, latest, len(entries), HISTORY_LIMIT))
     print("文件：%s" % HISTORY_FILE)
 
 

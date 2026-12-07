@@ -111,7 +111,7 @@ A Monster Hunter cosplay gathering: dinner, convention crowds, a shared umbrella
 
 It writes prompts by default, without reading generation documents or checking the generation environment. When you explicitly request images, it checks the configuration filenames for readiness before reading the relevant document.
 
-The history helper records recent concepts for reference in later creations.
+The history helper records recent concepts for reference in later creations. The agent reads it every other creative round; each write adds one fixed reminder without using a history slot.
 
 ```mermaid
 flowchart TD
@@ -133,6 +133,8 @@ flowchart TD
 ## Local generation with MOSS-Image
 
 This Skill includes a **MOSS-Image workflow and generation scripts for local ComfyUI**.
+
+The SFW version writes the whole batch to JSON, then calls the generation script directly. Each prompt can have its own parameters, and the script records the brief history automatically. The full version currently keeps its existing one-at-a-time receiver flow.
 
 ### What do you need for your first generation?
 
@@ -163,7 +165,7 @@ Once you explicitly ask it to configure the workflow, it backs up the original a
 | --- | --- | --- |
 | Initial configuration sheet | [CONFIG_PENDING.md](sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md) | [CONFIG_PENDING.md](full/ai-image-prompt/references/CONFIG_PENDING.md) |
 | Generation script guide | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
-| Parameters, defaults, and combinations | [PARAMETERS.md](sfw/ai-image-prompt-sfw/references/PARAMETERS.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
+| Parameters, defaults, and combinations | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
 
 ## Performance notes
 
@@ -190,7 +192,7 @@ Ladies and gentlemen, take a look at this. These generation times are pretty swe
 | Image count | Two images per prompt by default, independent seeds; adjustable |
 | Film grain | Enabled by default; can be disabled |
 
-This is the combination I tested. Your base-model filenames and directory layout don't have to match mine exactly. Resolution, image count, and other settings can be adjusted; the full options are in your chosen version's `references/PARAMETERS.md`.
+This is the combination I tested. Your base-model filenames and directory layout don't have to match mine exactly. Resolution, image count, and other settings can be adjusted; the full options are in the parameter reference linked above for your chosen version.
 
 ### Prompt-writing speed notes
 

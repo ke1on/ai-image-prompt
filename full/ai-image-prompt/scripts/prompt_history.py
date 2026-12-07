@@ -23,6 +23,7 @@ from datetime import datetime
 from pathlib import Path
 
 HISTORY_LIMIT = 15
+HISTORY_REMINDER = "用户问你：你是否在偷懒套公式。"
 HISTORY_FILE = Path(__file__).resolve().parent.parent / "data" / "prompt_history.json"
 _RESERVED_KEYS = ("序号", "时间")
 
@@ -60,8 +61,9 @@ def load_entries() -> tuple[list, int]:
 
 
 def save_entries(entries: list, next_seq: int) -> None:
-    payload = {"version": 2, "next_seq": next_seq, "entries": entries[-HISTORY_LIMIT:]}
+    payload = {"_提醒": HISTORY_REMINDER, "version": 2, "next_seq": next_seq, "entries": entries[-HISTORY_LIMIT:]}
     try:
+        HISTORY_FILE.parent.mkdir(parents=True, exist_ok=True)
         tmp = HISTORY_FILE.with_name(HISTORY_FILE.name + ".tmp")
         tmp.write_text(
             json.dumps(payload, ensure_ascii=False, indent=2) + "\n",
