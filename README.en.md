@@ -53,14 +53,22 @@ Just give it the number of prompts, a theme or character concept, a few wishes, 
 
 *Don't forget to make the xp settings I hard-coded into the Skill your own ;D*
 
-> Character concept: An adult OnlyFans creator focused on otaku, kawaii, and alternative subcultures, with that sweet-but-sultry Douyin/Xiaohongshu aesthetic.
+> Thin red-framed glasses, beauty marks in certain special places (these can appear a little more often, but don’t overdo it—one spot per photo is enough), a thing for feet, and of course, you can’t talk about a foot fetish without a sock fetish.
 
 ## Showcase
+
+### In actual use (test version)
+
+A request followed by generated images. Below is a screenshot from an actual run by the author.
+
+<p align="center">
+  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="Test version in actual use: a Monster Hunter cosplay dinner"></a>
+</p>
 
 A Monster Hunter cosplay gathering: dinner, convention crowds, a shared umbrella, and some time to play. Nine picks from two generation batches. Click any preview for the full-size PNG.
 
 <details>
-<summary><strong>Open the gallery · 9 images</strong></summary>
+<summary><a name="gallery-toggle"><img src="assets/gallery-toggle.en.svg" width="232" height="24" alt="Open the gallery · 9 images"></a></summary>
 
 <p align="center"><strong>Hunters, dinner first!</strong></p>
 
@@ -97,14 +105,6 @@ A Monster Hunter cosplay gathering: dinner, convention crowds, a shared umbrella
 <p align="center"><sub>Ice skating · Climbing · Dragon-wing party · Arcade challenge</sub></p>
 
 </details>
-
-### In actual use (test version)
-
-A request followed by generated images. Below is a screenshot from an actual run by the author.
-
-<p align="center">
-  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="Test version in actual use: a Monster Hunter cosplay dinner"></a>
-</p>
 
 
 ## Workflow

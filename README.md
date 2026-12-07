@@ -51,14 +51,22 @@
 
 *记得改SKILL里我写死的xp系统 ;D*
 
-> 人设：成年only fans 博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
+> 红色细框眼镜、某些特殊地方的痣（这个出现频率可以高一点，但不要太多，一张照片一个点就行）、足控、当然提起足控就离不开袜子控了
 
 ## 作品展示
+
+### 实际操作截图（测试版）
+
+给出需求，返回成图。下面是作者的一次实际操作截图。
+
+<p align="center">
+  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="测试版实际操作：怪物猎人 Coser 聚餐"></a>
+</p>
 
 这次是《怪物猎人》Coser 大聚会：吃饭、赶场、躲雨，再一起玩个痛快。九张选图，来自两轮生成。点击预览图可查看原尺寸 PNG。
 
 <details>
-<summary><strong>展开作品画廊 · 9 张</strong></summary>
+<summary><a name="gallery-toggle"><img src="assets/gallery-toggle.zh.svg" width="184" height="24" alt="展开作品画廊 · 9 张"></a></summary>
 
 <p align="center"><strong>猎人们，先吃饭！</strong></p>
 
@@ -95,14 +103,6 @@
 <p align="center"><sub>冰场 · 攀岩 · 龙翼派对 · 街机挑战</sub></p>
 
 </details>
-
-### 实际操作截图（测试版）
-
-给出需求，返回成图。下面是作者的一次实际操作截图。
-
-<p align="center">
-  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="测试版实际操作：怪物猎人 Coser 聚餐"></a>
-</p>
 
 
 ## 工作流程
