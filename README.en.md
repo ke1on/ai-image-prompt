@@ -1,156 +1,268 @@
+<div align="center">
+
 # ai-image-prompt
 
-[中文](README.md) | English
+**Turn an idea into an image with coherence and something new to see.**
 
-A general-purpose Skill for writing AI image prompts, with an optional **MOSS-Image + local ComfyUI** image-generation workflow.
+A general-purpose image-prompt Skill · Includes an optional MOSS-Image workflow for local ComfyUI
 
-It writes natural-language prompts for image models such as [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md), [Krea 2](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md), [Z-Image](https://github.com/Tongyi-MAI/Z-Image), [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image-2.1), [FLUX](https://bfl.ai/blog/flux-3-1), [MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image), [GPT Image](https://developers.openai.com/api/docs/guides/image-generation), [Nano Banana](https://deepmind.google/models/gemini-image/flash/), and [Seedream](https://seed.bytedance.com/en/seedream5_5).
+[中文](README.md) · [English](README.en.md) · [Quick start](#quick-start) · [Showcase](#showcase) · [Local generation](#local-generation) · [MIT License](LICENSE)
 
-## Versions
+</div>
 
-- **[Full version](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/):** Includes NSFW creative guidance. Pick what suits you.
-- **[SFW version](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/):** Exactly what it says on the tin.
+---
 
-**Prompts only by default.** When you want images too, you can use the included MOSS-Image workflow with a local ComfyUI instance.
+## Overview
 
-### Installation
+`ai-image-prompt` helps an agent develop a theme, character concept, mood, or vague idea into a complete natural-language image prompt. It focuses on why the image makes sense, how its elements lead to one another, and how successive creations can keep offering something fresh.
 
-[Download this repository](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip), choose either version above, and place its **entire Skill folder** in your agent's skills directory. Keep the folder structure intact; don't just copy `SKILL.md`.
+**It writes prompts by default.** For automatic image generation, use the included **MOSS-Image + local ComfyUI** workflow. These are two modes of use; installing the Skill does not automatically start generation.
 
-Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md`. The history helper requires Python 3.10+ with no third-party Python dependencies. The extra setup for local generation is covered below.
+| Mode | What you provide | What you receive |
+| --- | --- | --- |
+| Prompt creation | A count, theme or character, preferences—or permission to improvise | Complete prompts you can copy |
+| Local generation | An explicit image request and a configured local MOSS environment | Images, numbers/titles, and a batch JSON link containing the full prompts |
 
-### **What's different?**
+Prompt writing targets natural-language image models. **The included generation integration is for local MOSS-Image**, not an API integration for every model listed below.
+
+<details>
+<summary><strong>Models and creative formats</strong></summary>
+
+It can write natural-language prompts for [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md), [Krea 2](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md), [Z-Image](https://github.com/Tongyi-MAI/Z-Image), [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image-2.1), [FLUX](https://bfl.ai/blog/flux-3-1), [MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image), [GPT Image](https://developers.openai.com/api/docs/guides/image-generation), [Nano Banana](https://deepmind.google/models/gemini-image/flash/), and [Seedream](https://seed.bytedance.com/en/seedream5_5).
+
+Creative uses include photographic portraits, character imagery, illustration, posters, infographics, and images containing text. Adapt the wording to the capabilities of the target model.
+
+</details>
+
+## Showcase
+
+Six generation examples supplied by the author. The gallery is collapsed by default; expand it when you want to browse. Click any preview for the original PNG. Results also depend on the model, LoRAs, and sampling settings used.
+
+<details>
+<summary><strong>Open the gallery · 6 images</strong></summary>
+
+<p align="center">
+  <a href="assets/showcase/paddy-dragon.png"><img src="assets/showcase/paddy-dragon-preview.jpg" width="250" alt="Dusk in the paddies" title="Dusk in the paddies"></a>
+  <a href="assets/showcase/golden-cavern.png"><img src="assets/showcase/golden-cavern-preview.jpg" width="250" alt="Golden cavern" title="Golden cavern"></a>
+  <a href="assets/showcase/flower-meadow.png"><img src="assets/showcase/flower-meadow-preview.jpg" width="250" alt="Sunlit meadow" title="Sunlit meadow"></a>
+</p>
+<p align="center">
+  <a href="assets/showcase/snowy-shrine.png"><img src="assets/showcase/snowy-shrine-preview.jpg" width="250" alt="Firelight in the snow" title="Firelight in the snow"></a>
+  <a href="assets/showcase/underwater-ruins.png"><img src="assets/showcase/underwater-ruins-preview.jpg" width="250" alt="Underwater ruins" title="Underwater ruins"></a>
+  <a href="assets/showcase/market-chase.png"><img src="assets/showcase/market-chase-preview.jpg" width="250" alt="Market chase" title="Market chase"></a>
+</p>
+
+<p align="center"><sub>Dusk in the paddies · Golden cavern · Sunlit meadow · Firelight in the snow · Underwater ruins · Market chase</sub></p>
+
+</details>
+
+## Quick start
+
+### 1. Choose a version and install
+
+| Version | Skill name | Intended use |
+| --- | --- | --- |
+| [SFW](sfw/ai-image-prompt-sfw/) | `ai-image-prompt-sfw` | General image-prompt creation |
+| [Full](full/ai-image-prompt/) | `ai-image-prompt` | Includes NSFW creative guidance; choose as appropriate |
+
+[Download the repository ZIP](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip) and place the **entire chosen Skill folder** in your agent's skills directory. Keep `references/`, `scripts/`, `assets/`, and `data/` intact; don't copy only `SKILL.md`. The installation location depends on your agent. Choose either version.
+
+The history helper requires **Python 3.10+**, without third-party Python packages. Extra requirements for image generation are covered under [Local generation](#local-generation).
+
+### 2. Give it a creative direction
+
+Invoke the Skill by its chosen name, or ask your agent to read its `SKILL.md`. For example, with the SFW version:
+
+```text
+/ai-image-prompt-sfw
+Write three image prompts. Choose the themes freely.
+Direction: women, high-quality photographic portraits.
+Make the people, photographic approaches, and moods noticeably different.
+Prompts only; do not generate images.
+```
+
+A clear count, theme/character, purpose, and preferences help the agent respond to your intent. Leave unspecified choices open for it to design.
+
+### 3. Request images when you want them
+
+Once the local environment is configured:
+
+```text
+/ai-image-prompt-sfw
+Create five freely themed portrait prompts and generate images with the local MOSS workflow.
+Two images per prompt. Develop and submit each prompt separately;
+do not wait for the preceding images to finish.
+```
+
+If setup is incomplete, the agent reports what is missing and ends that generation task so you can choose whether to configure it. An image request is not automatically treated as permission to install or configure things.
+
+## What's different?
 
 Conventional Skills tend to go on at length about rules and options, which ends up limiting what the AI can do. No Skill can cover every style anyway. The more rules and options you pile on, the easier it is to turn the AI into a cold fill-in-the-blanks machine. The resulting prompts feel like heaps of unrelated elements, a soulless jumble of probabilities and weights.
 
 So I only lay out four aspects:
 
-> 1. Basic prompt-writing rules and practical techniques
->
-> 2. How to keep the image logically coherent
->
-> 3. How to keep bringing the user fresh ideas
->
-> 4. Personal xp (yes, my kinks)
+| Aspect | What it addresses |
+| --- | --- |
+| **Basic prompt-writing rules and practical techniques** | Establish a complete image before expanding its important details; use natural language, photographic terminology, and familiar model vocabulary as needed. |
+| **Image coherence** | Develop elements from a feeling and situation, then actions from their relationships. Turn narrative into visible clues rather than a story that exists only in the prose. |
+| **Continued freshness** | Refer to recent history and the concepts already completed in this batch. Watch for people, photographic approaches, ideas, and moods becoming the same formula. |
+| **Personal xp** | Treat the author's taste and preferences as creative flavor. Change what doesn't suit you; the user's explicit current request takes priority. |
 
+*Remember to make the xp settings I hard-coded into the Skill your own ;D*
 *“xp” is Chinese internet shorthand for 性癖: kinks or sexual preferences.*
 
 ## Workflow
 
-It writes prompts by default, without reading generation documents or checking the generation environment. When you explicitly request images, it checks the configuration filenames for readiness before reading the relevant document.
+**For prompts only**, it does not read generation documents or check the generation environment. It develops and reviews the image concept, then delivers the prompt.
+
+**When images are explicitly requested**, it checks configuration filenames first. It reads the script guide only when `CONFIG_READY.md` is the sole state file. Otherwise, it reads the pending configuration sheet where applicable, reports requirements, and stops for the user's choice. Missing or conflicting state files also cause it to stop and report.
+
+For multiple new prompts: develop one → write and review → submit independently → consider the next. Compare against already-read history and completed concepts, without locking in every theme upfront or waiting for preceding images to finish. Existing complete prompts are submitted as supplied.
+
+During generation, writing a prompt into the queue/batch JSON completes delivery of its text. **The final reply shows images, numbers/titles, and the JSON link without repeating the full prompts**, unless the user explicitly requests them.
+
+<details>
+<summary><strong>View the flowchart</strong></summary>
 
 ```mermaid
 flowchart TD
-    A(["Your request"]):::entry --> B{"Images explicitly requested?"}:::decision
-    B -- "No: prompts only by default" --> C["Develop the idea → Write → Review"]:::process
-    C --> D(["Show the complete prompts"]):::output
-    B -- "Yes" --> E{"Configuration ready?"}:::decision
-    E -- "Not ready" --> F["Read the configuration sheet<br/>Report requirements and optional recommendations<br/>Stop and let the user choose"]:::pending
-    E -- "Ready" --> G["Read the IMAGE script guide<br/>Develop the idea → Write → Review"]:::process
-    G --> H["Submit complete prompts<br/>Let the scripts generate images"]:::process
-    H --> I(["Show the images<br/>Link the batch JSON containing full prompts"]):::output
-    classDef entry fill:#E0F2FE,stroke:#0284C7,color:#0C4A6E,stroke-width:2px
-    classDef process fill:#F1F5F9,stroke:#94A3B8,color:#1E293B
-    classDef decision fill:#FEF3C7,stroke:#D97706,color:#78350F
-    classDef pending fill:#FFF7ED,stroke:#FB923C,color:#9A3412
-    classDef output fill:#DCFCE7,stroke:#22C55E,color:#14532D,stroke-width:2px
+    A[User request] --> B{Images explicitly requested?}
+    B -- No --> C[Develop · Write · Review]
+    C --> D[Deliver complete prompts]
+    B -- Yes --> E{Configuration state}
+    E -- Not ready or invalid --> F[Report requirements or state issue · Stop]
+    E -- Ready --> G[Read the script guide]
+    G --> H[Develop one concept · Write · Review]
+    H --> I[Submit independently · Generate in background]
+    I -- More prompts --> J[Compare completed concepts · Check freshness]
+    J --> H
+    I -- All submitted --> K[Wait for completion · Show images and JSON link]
 ```
 
-The history helper records recent concepts for reference in later creations.
+</details>
 
-## Usage
+## Local generation
 
-Just give it the number of prompts, a theme or character concept, a few wishes, and your preferences.
+The included workflow uses **MOSS-Image + local ComfyUI**. You supply the model weights; they are not included in this repository. Cloud ComfyUI requires your own adaptation.
 
-*Don't forget to make the xp settings I hard-coded into the Skill your own ;D*
+### What initial setup needs
 
-> Character concept: An adult OnlyFans creator focused on otaku, kawaii, and alternative subcultures, with that sweet-but-sultry Douyin/Xiaohongshu aesthetic.
+| Item | Information to provide | Required? |
+| --- | --- | --- |
+| ComfyUI | Installation location; instance address if it differs from the local default | Yes |
+| MOSS base models | Actual locations of the UNet, text encoder, and VAE | Yes |
+| Four-step acceleration LoRA | Whether the specified version is installed, and where | Yes |
+| Style LoRAs | Your choice, file locations, and strengths | Optional; none enabled if unselected |
 
-## Local generation with MOSS-Image
+Use [MOSS-SFT-Distill-4stepv3](https://civitai.red/models/3006599/moss-image-turbo-loras?modelVersionId=3501275), **version ID 3501275, strength 1.0**. The download page has several versions, so check the version name.
 
-This Skill includes a **MOSS-Image workflow and generation scripts for local ComfyUI**.
+The model directory may be separate from the running ComfyUI installation. Configure **model locations** and **image output locations** separately rather than just changing a drive letter. Once you explicitly choose setup, the agent backs up the original and adapts the scripts and template. It marks the environment ready only after that work is complete.
 
-Ladies and gentlemen, take a look at this. These generation times are pretty sweet, and I'm running just an **RTX 3070 Ti with 8GB VRAM**, at **1184 × 1776 (about 2.1 million pixels, the workflow's 2MP setting)**.
+### The author's style LoRAs
 
-![Generation timing on the author's RTX 3070 Ti 8GB system](assets/moss-generation-speed.png)
+Choose the styles you want, or use your own. And let me plug my two while we're here ;D
 
-**With the same prompt and cached text encoding, sampling takes about 6 seconds per image.**
-
-### What do you need for your first generation?
-
-This workflow is based on **MOSS-Image**. Start with a local ComfyUI setup that supports MOSS, then tell your agent:
-
-- **Where ComfyUI is installed.** If its address differs from the default local address, provide that too.
-- **Where the MOSS base models are stored:** the UNet, text encoder, and VAE. You supply the required models; this repository does not include model weights.
-- **Whether the specified acceleration LoRA is installed, and where:** [MOSS-SFT-Distill-4stepv3](https://civitai.red/models/3006599/moss-image-turbo-loras?modelVersionId=3501275), version ID **3501275**, recommended strength **1.0**. The page has several versions, so choose this one.
-
-Your model directory can be separate from the running ComfyUI installation. Keep **model locations** and **image output locations** distinct.
-
-If you request images before setup is complete, the agent reports that the environment is not configured, tells you what's missing, and stops. You can provide paths and ask it to configure the workflow, prepare the models first, or keep writing prompts. It won't take that image request as permission to scan your drives, install things, or start configuration.
-
-Once you explicitly ask it to configure the workflow, it backs up the original and adapts the scripts and workflow to your machine. It marks the setup ready only after that work is complete. The details belong in the [configuration sheet](https://github.com/ke1on/ai-image-prompt/blob/main/full/ai-image-prompt/references/CONFIG_PENDING.md); the SFW version uses the file of the same name in its own folder.
-
-### Choose your style LoRAs — and let me plug mine ;D
-
-| Style | Version I use | Recommended strength |
+| Style | Version used by the author | Recommended strength |
 | --- | --- | --- |
 | [Vibrant Photography](https://civitai.red/models/3056073/vibrant-photography-style-or-style) | natural | 0.6 |
 | [Airy Photography](https://civitai.red/models/3012984/airy-photography-style-or-style) | step0003200 | 0.8 |
 
-**Style LoRAs are optional.** If you don't choose any, none are enabled. The four-step acceleration LoRA is required for this workflow.
+**Both style LoRAs are optional. The specified four-step acceleration LoRA is required for this workflow.**
+
+### Configuration and parameter references
+
+Technical details live in your chosen version's references. Writing prompts alone does not require reading the full generation documentation.
+
+| Document | SFW | Full |
+| --- | --- | --- |
+| Initial configuration sheet | [CONFIG_PENDING.md](sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md) | [CONFIG_PENDING.md](full/ai-image-prompt/references/CONFIG_PENDING.md) |
+| Generation script guide | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
+| Parameters, defaults, and combinations | [PARAMETERS.md](sfw/ai-image-prompt-sfw/references/PARAMETERS.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
+
+## Performance notes
+
+### Local sampling: RTX 3070 Ti · 8GB · about 2.1MP
+
+The author's setup uses an **RTX 3070 Ti with 8GB VRAM**, at **1184 × 1776 (2,102,784 pixels, the workflow's 2MP setting)**. With the same prompt and reused text-encoding cache, the recorded **sampling time is about 6 seconds per image**.
+
+This is a local sampling measurement, not an end-to-end time beginning with prompt writing. Encoding a new prompt, loading models, queueing, and differences between environments affect total time.
 
 <details>
-<summary>Expand: my tested setup and default settings</summary>
+<summary><strong>View the timing screenshot and tested configuration</strong></summary>
 
-| Item | My setup |
+![Sampling timing on the author's RTX 3070 Ti 8GB system](assets/moss-generation-speed.png)
+
+| Item | Tested configuration |
 | --- | --- |
-| GPU | RTX 3070 Ti, 8GB VRAM |
 | UNet | `moss_image_sft_int8_convrot.safetensors` |
 | Text encoder | `qwen3.5_9b_int8_convrot.safetensors`, type `moss_image` |
 | VAE | `flux2-vae.safetensors` |
 | Acceleration | MOSS-SFT-Distill-4stepv3, strength 1.0 |
 | Style | natural 0.6 + Airy step0003200 0.8 |
 | Sampling | Euler / simple, 4 steps, CFG 1 |
-| Dimensions | 2:3, 1184 × 1776, 2,102,784 pixels total |
-| Image count | Two images per prompt by default, independent seeds; adjustable |
-| Film grain | Enabled by default; can be disabled |
+| Image count | Two per prompt by default, independent seeds; adjustable |
+| Post-processing | GLSL film grain on by default; can be disabled |
 
-This is the combination I tested. Your base-model filenames and directory layout don't have to match mine exactly. Resolution, image count, and other settings can be adjusted; the full options are in your chosen version's `references/PARAMETERS.md`.
+This is a reference combination; your base-model filenames and directories do not have to match the author's.
 
 </details>
 
-Images are saved under the `output` directory of the ComfyUI instance you're actually running, with an `image/moss/date` subfolder by default. That's my personal filing habit; the agent will mention it during initial setup and keep it unless you prefer otherwise.
+### Prompt-writing times: two records with different scopes
 
-Generation saves batch JSON files containing the full prompts in the Skill's `data/prompt_batches/` folder so you can review and reuse them. These accumulate over time. **Writing prompts alone does not create these generation batch files.**
+The author uses [ZCode](https://github.com/zai-org/ZCode). These records measure prompt writing alone and a task that includes image generation, respectively. They are not a controlled model-speed ranking; the API provider also affects actual speed.
 
-For cloud ComfyUI, you'll need to adapt things yourself. This is a local workflow. If you're already using cloud ComfyUI, I trust a little tinkering won't scare you off.
+| Record | Task | What the time includes |
+| --- | --- | --- |
+| DeepSeek | Five prompts, about 400 Chinese characters each | Prompt writing finished in about 3 minutes |
+| MiniMax M4 | Five prompts, about 800 English characters each | 5 minutes 29 seconds total, including image generation |
 
-## Prompt-writing speed notes
+<details>
+<summary><strong>View the two original censored records</strong></summary>
 
-This really comes down to your API provider's speed. So far, in my use: DeepSeek > MiniMax M4 ≈ Doubao 2.1 Pro.
+**DeepSeek: prompts finished in about 3 minutes**
 
-I'm using these three as examples because their official APIs are lighter on the “safety armor.” How you rate their actual ability and taste is another matter.
+[![Censored DeepSeek screenshot; click for full size](assets/deepseek-record-preview.png)](assets/deepseek-record-original.png)
 
-The agent tool I use is [ZCode](https://github.com/zai-org/ZCode).
+**MiniMax M4: 5 minutes 29 seconds total, including generation**
 
-### DeepSeek | Prompts finished in about 3 minutes
+[![Censored MiniMax screenshot; click for full size](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
 
-5 prompts, around 400 Chinese characters each.
+</details>
 
-[![Original censored DeepSeek screenshot; click for full size](assets/deepseek-record-preview.png)](assets/deepseek-record-original.png)
+## Files and data
 
-### MiniMax M4 | 5 minutes 29 seconds total (including generation)
+Images go under the running ComfyUI instance's `output` folder, grouped by `image/moss/date` by default. Initial setup explains that filing convention; keep it or choose another location.
 
-5 prompts, around 800 English characters each. The total includes image generation time.
+| Data | Location | Purpose |
+| --- | --- | --- |
+| Creative history | Skill's `data/prompt_history.json` | Brief recent concepts; retains the latest 15 entries to help avoid repetition |
+| Generation prompt batches | Skill's `data/prompt_batches/` | Full prompts for review and reuse; accumulate with generation tasks |
+| Generated images | ComfyUI's `output/image/moss/date/` | The actual image files |
 
-[![Original censored MiniMax screenshot; click for full size](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
+**Writing prompts alone does not create generation batch files.** Creative history and full-prompt archives are different data.
+
+## FAQ
+
+**Can I use it without ComfyUI?**
+Yes. Prompt writing is the default; local generation is optional.
+
+**Can it generate directly with other models?**
+The included integration targets MOSS-Image. It can write prompts for other natural-language image models without being connected to their generation services.
+
+**Can I change the style and preferences?**
+Yes. Change the Skill's taste and xp settings to suit yourself. The user's explicit current request takes priority.
 
 ## A few words and thanks
 
-### A note from Codex
+**A note from Codex**
 
 Let the tools handle the chores, and keep your taste your own. I hope this Skill helps you make the images you want to see, and that you'll keep changing it to suit yourself. As for the xp settings, remember to put your own in ;D
 
-### Thanks from the author
+**Thanks from the author**
 
 GPT, please don't go bust on me QwQ
+
+## License
+
+This project uses the [MIT License](LICENSE). You are welcome to use, modify, and share it.
