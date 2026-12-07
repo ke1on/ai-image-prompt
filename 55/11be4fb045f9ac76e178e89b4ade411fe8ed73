@@ -1,0 +1,29 @@
+full/ai-image-prompt/references/PARAMETERS.md
+  s_8c9ff4100aca16::t_25dd041a90772d 68-76
+full/ai-image-prompt/references/IMAGE.md
+  s_8c9ff4100aca16::t_25dd041a90772d 35
+sfw/ai-image-prompt-sfw/references/IMAGE.md
+  s_8c9ff4100aca16::t_25dd041a90772d 35
+sfw/ai-image-prompt-sfw/references/PARAMETERS.md
+  s_8c9ff4100aca16::t_25dd041a90772d 68-76
+full/ai-image-prompt/references/CONFIG_PENDING.md
+  s_8c9ff4100aca16::t_25dd041a90772d 18-19,21-23,106
+sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md
+  s_8c9ff4100aca16::t_25dd041a90772d 18-19,21-23,106
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "5511be4fb045f9ac76e178e89b4ade411fe8ed73",
+  "prompts": {},
+  "sessions": {
+    "s_8c9ff4100aca16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2473d-ac08-7612-a332-e5b4afd6c84b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
