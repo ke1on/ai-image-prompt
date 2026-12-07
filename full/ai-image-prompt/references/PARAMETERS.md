@@ -65,6 +65,15 @@ stdin 每行是一份非空提示词的 JSON 字符串；队列文件可以是�
 
 LoRA 名称优先精确匹配，否则按不区分大小写的名称片段匹配；必须唯一命中，零个或多个均报错。名称采用 ComfyUI 清单中的相对名称，不是模型磁盘绝对路径。清单优先来自当前实例，服务不可达时回退到配置的本地 LoRA 根目录。
 
+作者推荐的两款风格（首次配置时提醒用户选择，不自动启用）：
+
+| 展示名 | 准确文件名 | 推荐强度 |
+| --- | --- | --- |
+| Vibrant natural | `vibrant_style_natural.safetensors` | 0.6 |
+| Airy step0003200 | `kuukiikan_style_moss_v1-step0003200_3314586.safetensors` | 0.8 |
+
+`airy` 不包含在上述 Airy 文件名中，不能用它做文件名片段匹配；使用 `kuukiikan` 或完整文件名，取得实际相对名后再传给 `--lora`。
+
 ```powershell
 # 仅列举，不生成
 & "<PYTHON_EXE>" "<SKILL_DIR>\scripts\run_moss.py" --list-lora vibrant

@@ -15,10 +15,12 @@
 
 ## 二、作者推荐风格（可不装、可自选）
 
-- [生命力写真 Vibrant natural](https://civitai.red/models/3056073/vibrant-photography-style-or-style)：vibrant_style_natural.safetensors，推荐强度 **0.6**。
-- [空気感写真 Airy step0003200](https://civitai.red/models/3012984/airy-photography-style-or-style)：kuukiikan_style_moss_v1-step0003200_3314586.safetensors，推荐强度 **0.8**。
+- [生命力写真 Vibrant natural](https://civitai.red/models/3056073/vibrant-photography-style-or-style)：`vibrant_style_natural.safetensors`，推荐强度 **0.6**。
+- [空気感写真 Airy step0003200](https://civitai.red/models/3012984/airy-photography-style-or-style)：`kuukiikan_style_moss_v1-step0003200_3314586.safetensors`，推荐强度 **0.8**。
 
-必须向用户保留这两款作者推荐，但不要求安装、不反复追问。用户没选风格时不启用；用户自选时使用其选择。
+首次配置必须主动向用户推荐这两款风格，说明准确文件名和推荐强度，并让用户选择是否启用；已明确选择则不重复询问。两款均为可选项，不要求安装。用户未选择或明确跳过时不启用；选择启用后使用其确认的实际相对名称与强度。
+
+名称提醒：`Airy` 是展示名，不是文件名关键词；查找时使用 `kuukiikan` 或上面的完整文件名。Vibrant 可使用 `vibrant_style_natural`。这些是文件名，不预设用户安装的子目录；以本地实际文件及 ComfyUI 返回的相对名称为准。
 
 ## 三、其他默认／推荐：配置时按需处理
 
@@ -101,7 +103,7 @@ SFW 版将安装文件夹替换为 `ai-image-prompt-sfw`。不能把作者仍在
 
 ### 配置完成后的落地
 
-1. 补齐所有必需项；用户未指定可选项时采用默认值：风格 LoRA 不启用，胶片噪点开启。无需为可选项重复提问，作者推荐风格供用户主动选择。
+1. 补齐所有必需项；首次配置主动提醒上面的两款作者推荐风格、准确文件名和强度，已明确的选择不重复询问。用户未选择或跳过时风格不启用，胶片噪点默认开启；选择启用时，将准确相对名与确认强度同时落实到脚本默认链和 API 模板。
 2. 在 Skill 安装目录外备份当前通用版 `<当前选用版本安装目录>/SKILL.md` 和即将修改的脚本／API 模板，例如保存到 `C:\Users\<用户名>\.agents\backups\<当前选用技能名>\<时间>\`。不要覆盖已有备份，不要备份成另一个会被自动发现的 Skill。备份范围包括当前所选版本的原 SKILL.md、IMAGE.md 以及即将改动的依赖；不改另一版本，也不改用户其他技能。
 3. 在原安装位置创建针对本机的 `<当前选用版本安装目录>/SKILL.md`：完整保留原有写词规则与偏好，只加入本地生成入口；同时生成本机专用 IMAGE.md，仅保留脚本调用与结果处理说明；已确认配置表留在本文件，不再塞回 IMAGE.md。当前选用 SFW 版时，始终保留 ai-image-prompt-sfw 的名称与内容。
 4. 同步适配 `scripts/run_moss.py`、`scripts/receive_prompts.py`、`assets/template_workflow_moss4.json`：实例地址、ComfyUI 的 output 根目录与约定子目录、实际模型名称、加速与风格 LoRA 链、后处理开关必须真正生效。不要只改主文档而保留脚本中的作者路径或默认风格链。

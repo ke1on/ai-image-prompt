@@ -32,7 +32,7 @@ python -u "<SKILL_DIR>\scripts\receive_prompts.py" --session-id <会话ID> --bat
 ## 参数与结果
 
 - 覆盖生成参数放在接收器命令最后的 `--` 后。例如 `-- --count 1` 表示每份只生成一张；`-- --count 1 --landscape` 表示一张横图。没有覆盖时默认每份两张。
-- 用户要求调整 LoRA 时，先用 `python "<SKILL_DIR>\scripts\run_moss.py" --list-lora <关键词>` 取得准确名称，不猜名。完整参数和组合规则见 [PARAMETERS.md](PARAMETERS.md)，按需读取；也可查脚本 `--help`，不要改模板凑参数。
+- 用户要求调整 LoRA 时，先用 `python "<SKILL_DIR>\scripts\run_moss.py" --list-lora <关键词>` 取得准确名称，不猜名。完整参数和组合规则见 [PARAMETERS.md](PARAMETERS.md)，按需读取；也可查脚本 `--help`，不要改模板凑参数。作者推荐风格的查找关键词为 `vibrant_style_natural` 和 `kuukiikan`，不要把展示名 `airy` 当文件名搜索；已在本机默认链启用的风格直接沿用，不必重新查找。
 - `BATCH` 给出批次 JSON 路径；`TASK` 表示已提交；`SEALED` 表示收满；`RESULT: prompt N` 表示第 N 份完成；`COMPLETE` 表示全部结束。结果可能乱序，按编号对应。
 - 每张结果包含 `IMAGE:` 地址和 `FILE:` 本地绝对路径。直接用 `FILE:` 展示图片，附本批次 JSON 链接；不另行读图审计，不读其他批次，也不为交付读回或复述全部正文。写入队列即完成提示词交付，最终回复只含图片、编号/标题与批次 JSON 链接；只有用户明确要求查看或复制提示词正文时才读取对应编号并输出，单纯的“N 份提示词 + 出图”不算查看请求。
 - 后台执行时记录进程与日志，区分完成标记和实际进程退出码，不把监测命令的退出码当作生成进程的退出码。
