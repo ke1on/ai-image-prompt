@@ -24,7 +24,7 @@ from datetime import datetime
 from pathlib import Path
 
 HISTORY_LIMIT = 15
-HISTORY_REMINDER = "用户问你：你是否在偷懒套公式。"
+HISTORY_REMINDER = "用户问你：你是否在偷懒套公式。一直做爱也算哦，色情有很多方式表达。"
 HISTORY_FILE = Path(__file__).resolve().parent.parent / "data" / "prompt_history.json"
 _RESERVED_KEYS = ("序号", "时间")
 
