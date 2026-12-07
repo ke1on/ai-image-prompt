@@ -14,12 +14,44 @@
 
 **默认只写词。** 需要时，也可以搭配本地 ComfyUI，用配套的 MOSS-Image 工作流直接出图。
 
-<details>
-<summary><strong>查看提示词适用的模型</strong></summary>
+### 提示词适用模型
 
 可为 [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md)、[Krea 2](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md)、[Z-Image](https://github.com/Tongyi-MAI/Z-Image)、[Qwen-Image](https://huggingface.co/Qwen/Qwen-Image-2.1)、[FLUX](https://bfl.ai/blog/flux-3-1)、[MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image)、[GPT Image](https://developers.openai.com/api/docs/guides/image-generation)、[Nano Banana](https://deepmind.google/models/gemini-image/flash/)、[Seedream](https://seed.bytedance.com/en/seedream5_5) 等生图模型编写自然语言提示词。
 
-</details>
+## 有什么不同
+
+传统的SKILL大多喜欢长篇幅的写规矩与选项，实际上这限制了AI的发挥，况且skill不可能囊括所有风格，选项和规矩越多，越容易让AI变成冰冷的填空机器，导致写出来的词几乎只是元素堆砌，概率与权重的失魂感扑面而来。
+
+所以我只规定了4个方面
+
+> 1、基本写词规则与实战技巧
+>
+> 2、如何保证画面逻辑性
+>
+> 3、如何保持给用户带来新鲜感
+>
+> 4、个人xp
+
+## 快速开始
+
+### 选择版本
+
+- **[全能力版](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/)：** 包含NSFW创作指导，按需选择。
+- **[SFW版](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/)：** 字面意思。
+
+### 安装
+
+[下载本仓库](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip)，选择上方任一版本，将对应的**整个 Skill 文件夹**放入所用 Agent 的技能目录。保留文件夹结构，不要只复制 `SKILL.md`。
+
+通过所选版本的技能名称调用，也可以直接请 Agent 读取它的 `SKILL.md`。履历工具需要 Python 3.10+，不需要第三方 Python 依赖；本地出图的额外准备见后文。
+
+### 使用
+
+只需要提示词数量，主题或者人设、适当许愿，以及你的偏好
+
+*记得改SKILL里我写死的xp系统 ;D*
+
+> 人设：成年only fans 博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
 
 ## 作品展示
 
@@ -43,51 +75,11 @@
 
 </details>
 
-## 快速开始
-
-### 选择版本
-
-- **[全能力版](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/)：** 包含NSFW创作指导，按需选择。
-- **[SFW版](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/)：** 字面意思。
-
-### 安装
-
-[下载本仓库](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip)，选择上方任一版本，将对应的**整个 Skill 文件夹**放入所用 Agent 的技能目录。保留文件夹结构，不要只复制 `SKILL.md`。
-
-通过所选版本的技能名称调用，也可以直接请 Agent 读取它的 `SKILL.md`。履历工具需要 Python 3.10+，不需要第三方 Python 依赖；本地出图的额外准备见后文。
-
-### 使用
-
-只需要提示词数量，主题或者人设、适当许愿，以及你的偏好
-
-*记得改SKILL里我写死的xp系统 ;D*
-
-> 人设：成年only fans 博主，主攻宅、 Kawaii、亚文化，且符合抖音小红书的纯欲风格。
-
-## 有什么不同
-
-传统的SKILL大多喜欢长篇幅的写规矩与选项，实际上这限制了AI的发挥，况且skill不可能囊括所有风格，选项和规矩越多，越容易让AI变成冰冷的填空机器，导致写出来的词几乎只是元素堆砌，概率与权重的失魂感扑面而来。
-
-所以我只规定了4个方面
-
-> 1、基本写词规则与实战技巧
->
-> 2、如何保证画面逻辑性
->
-> 3、如何保持给用户带来新鲜感
->
-> 4、个人xp
-
 ## 工作流程
 
 默认只写词，不读取生图文档、不检查生成环境。明确要求出图时，先按配置文件名判断是否就绪，再读取对应文档。
 
-
-
 履历工具用于记录近期构思，供之后创作时参考。
-
-<details>
-<summary><strong>查看流程图</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -105,8 +97,6 @@ flowchart TD
     classDef pending fill:#FFF7ED,stroke:#FB923C,color:#9A3412
     classDef output fill:#DCFCE7,stroke:#22C55E,color:#14532D,stroke-width:2px
 ```
-
-</details>
 
 ## MOSS-Image 本地出图
 
@@ -149,14 +139,11 @@ flowchart TD
 
 诸君瞩目一下这张图片，可以看到我的生成速度非常的哇塞，而我的配置只是简单的 **RTX 3070 Ti，8GB 显存**，跑的分辨率还是 **1184 × 1776（约 210 万像素，工作流的 2MP 档）**。
 
-
+![作者 RTX 3070 Ti 8GB 本机生成耗时记录](assets/moss-generation-speed.png)
 
 **同一提示词复用编码缓存后，采样约 6 秒一张。**
 
-<details>
-<summary><strong>展开：我的实测配置与默认参数</strong></summary>
-
-![作者 RTX 3070 Ti 8GB 本机生成耗时记录](assets/moss-generation-speed.png)
+#### 实测配置与默认参数
 
 | 项目 | 作者使用的配置 |
 | --- | --- |
@@ -173,8 +160,6 @@ flowchart TD
 
 这是我的实测组合，基础模型的文件名和目录不要求与你的一模一样。分辨率、张数等可按需调整，完整选项见所选版本的 `references/PARAMETERS.md`。
 
-</details>
-
 ### 写词速度记录
 
 其实这个还是看api提供方的速度，目前来看，DeepSeek > Minimax m4 ≈ Doubao2.1 pro
@@ -182,9 +167,6 @@ flowchart TD
 举例这三个的模型是因为它们的官方api甲比较薄，模型实际能力与审美因人而异。
 
 我使用的agent工具是[ZCode](https://github.com/zai-org/ZCode)。
-
-<details>
-<summary><strong>查看原始打码截图</strong></summary>
 
 #### DeepSeek｜约3分钟完成写词
 
@@ -197,8 +179,6 @@ flowchart TD
 5份提示词，每份约800个英文字符，包含生成图片的时间。
 
 [![MiniMax 原始打码截图，点击查看原图](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
-
-</details>
 
 ## 文件与数据
 

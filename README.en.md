@@ -14,12 +14,46 @@ A general-purpose Skill for writing AI image prompts, with an optional **MOSS-Im
 
 **Prompts only by default.** When you want images too, you can use the included MOSS-Image workflow with a local ComfyUI instance.
 
-<details>
-<summary><strong>Models for prompt writing</strong></summary>
+### Models for prompt writing
 
 It writes natural-language prompts for image models such as [MOSS-Image](https://github.com/OpenMOSS/MOSS-Image/blob/main/USERGUIDE.md), [Krea 2](https://github.com/krea-ai/krea-2/blob/main/docs/prompting.md), [Z-Image](https://github.com/Tongyi-MAI/Z-Image), [Qwen-Image](https://huggingface.co/Qwen/Qwen-Image-2.1), [FLUX](https://bfl.ai/blog/flux-3-1), [MiniMax H3 Image](https://huggingface.co/MiniMaxAI/MiniMax-H3-Image), [GPT Image](https://developers.openai.com/api/docs/guides/image-generation), [Nano Banana](https://deepmind.google/models/gemini-image/flash/), and [Seedream](https://seed.bytedance.com/en/seedream5_5).
 
-</details>
+## What's different?
+
+Conventional Skills tend to go on at length about rules and options, which ends up limiting what the AI can do. No Skill can cover every style anyway. The more rules and options you pile on, the easier it is to turn the AI into a cold fill-in-the-blanks machine. The resulting prompts feel like heaps of unrelated elements, a soulless jumble of probabilities and weights.
+
+So I only lay out four aspects:
+
+> 1. Basic prompt-writing rules and practical techniques
+>
+> 2. How to keep the image logically coherent
+>
+> 3. How to keep bringing the user fresh ideas
+>
+> 4. Personal xp (yes, my kinks)
+
+*“xp” is Chinese internet shorthand for 性癖: kinks or sexual preferences.*
+
+## Quick start
+
+### Choose a version
+
+- **[Full version](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/):** Includes NSFW creative guidance. Pick what suits you.
+- **[SFW version](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/):** Exactly what it says on the tin.
+
+### Installation
+
+[Download this repository](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip), choose either version above, and place its **entire Skill folder** in your agent's skills directory. Keep the folder structure intact; don't just copy `SKILL.md`.
+
+Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md`. The history helper requires Python 3.10+ with no third-party Python dependencies. The extra setup for local generation is covered below.
+
+### Usage
+
+Just give it the number of prompts, a theme or character concept, a few wishes, and your preferences.
+
+*Don't forget to make the xp settings I hard-coded into the Skill your own ;D*
+
+> Character concept: An adult OnlyFans creator focused on otaku, kawaii, and alternative subcultures, with that sweet-but-sultry Douyin/Xiaohongshu aesthetic.
 
 ## Showcase
 
@@ -43,53 +77,11 @@ Six generation examples supplied by the author. The gallery is collapsed by defa
 
 </details>
 
-## Quick start
-
-### Choose a version
-
-- **[Full version](https://github.com/ke1on/ai-image-prompt/tree/main/full/ai-image-prompt/):** Includes NSFW creative guidance. Pick what suits you.
-- **[SFW version](https://github.com/ke1on/ai-image-prompt/tree/main/sfw/ai-image-prompt-sfw/):** Exactly what it says on the tin.
-
-### Installation
-
-[Download this repository](https://github.com/ke1on/ai-image-prompt/archive/refs/heads/main.zip), choose either version above, and place its **entire Skill folder** in your agent's skills directory. Keep the folder structure intact; don't just copy `SKILL.md`.
-
-Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md`. The history helper requires Python 3.10+ with no third-party Python dependencies. The extra setup for local generation is covered below.
-
-### Usage
-
-Just give it the number of prompts, a theme or character concept, a few wishes, and your preferences.
-
-*Don't forget to make the xp settings I hard-coded into the Skill your own ;D*
-
-> Character concept: An adult OnlyFans creator focused on otaku, kawaii, and alternative subcultures, with that sweet-but-sultry Douyin/Xiaohongshu aesthetic.
-
-## What's different?
-
-Conventional Skills tend to go on at length about rules and options, which ends up limiting what the AI can do. No Skill can cover every style anyway. The more rules and options you pile on, the easier it is to turn the AI into a cold fill-in-the-blanks machine. The resulting prompts feel like heaps of unrelated elements, a soulless jumble of probabilities and weights.
-
-So I only lay out four aspects:
-
-> 1. Basic prompt-writing rules and practical techniques
->
-> 2. How to keep the image logically coherent
->
-> 3. How to keep bringing the user fresh ideas
->
-> 4. Personal xp (yes, my kinks)
-
-*“xp” is Chinese internet shorthand for 性癖: kinks or sexual preferences.*
-
 ## Workflow
 
 It writes prompts by default, without reading generation documents or checking the generation environment. When you explicitly request images, it checks the configuration filenames for readiness before reading the relevant document.
 
-
-
 The history helper records recent concepts for reference in later creations.
-
-<details>
-<summary><strong>View the flowchart</strong></summary>
 
 ```mermaid
 flowchart TD
@@ -107,8 +99,6 @@ flowchart TD
     classDef pending fill:#FFF7ED,stroke:#FB923C,color:#9A3412
     classDef output fill:#DCFCE7,stroke:#22C55E,color:#14532D,stroke-width:2px
 ```
-
-</details>
 
 ## Local generation with MOSS-Image
 
@@ -151,14 +141,11 @@ Once you explicitly ask it to configure the workflow, it backs up the original a
 
 Ladies and gentlemen, take a look at this. These generation times are pretty sweet, and I'm running just an **RTX 3070 Ti with 8GB VRAM**, at **1184 × 1776 (about 2.1 million pixels, the workflow's 2MP setting)**.
 
-
+![Generation timing on the author's RTX 3070 Ti 8GB system](assets/moss-generation-speed.png)
 
 **With the same prompt and cached text encoding, sampling takes about 6 seconds per image.**
 
-<details>
-<summary><strong>Expand: my tested setup and default settings</strong></summary>
-
-![Generation timing on the author's RTX 3070 Ti 8GB system](assets/moss-generation-speed.png)
+#### Tested configuration and default settings
 
 | Item | My setup |
 | --- | --- |
@@ -175,8 +162,6 @@ Ladies and gentlemen, take a look at this. These generation times are pretty swe
 
 This is the combination I tested. Your base-model filenames and directory layout don't have to match mine exactly. Resolution, image count, and other settings can be adjusted; the full options are in your chosen version's `references/PARAMETERS.md`.
 
-</details>
-
 ### Prompt-writing speed notes
 
 This really comes down to your API provider's speed. So far, in my use: DeepSeek > MiniMax M4 ≈ Doubao 2.1 Pro.
@@ -184,9 +169,6 @@ This really comes down to your API provider's speed. So far, in my use: DeepSeek
 I'm using these three as examples because their official APIs are lighter on the “safety armor.” How you rate their actual ability and taste is another matter.
 
 The agent tool I use is [ZCode](https://github.com/zai-org/ZCode).
-
-<details>
-<summary><strong>View original censored screenshots</strong></summary>
 
 #### DeepSeek | Prompts finished in about 3 minutes
 
@@ -199,8 +181,6 @@ The agent tool I use is [ZCode](https://github.com/zai-org/ZCode).
 5 prompts, around 800 English characters each. The total includes image generation time.
 
 [![Original censored MiniMax screenshot; click for full size](assets/minimax-record-preview.png)](assets/minimax-record-original.png)
-
-</details>
 
 ## Files and data
 
