@@ -1,0 +1,21 @@
+full/ai-image-prompt/SKILL.md
+  s_7d9c3aef58a4ab::t_c0fb9b5f6b96d7 154
+sfw/ai-image-prompt-sfw/SKILL.md
+  s_7d9c3aef58a4ab::t_5b5da3ea8248f1 138
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "b5a31898cc8ab659465c1867eebc43ed6d9d4fef",
+  "prompts": {},
+  "sessions": {
+    "s_7d9c3aef58a4ab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25022-7dc0-7d10-9f3f-422741f6569e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
