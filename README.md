@@ -132,7 +132,7 @@ flowchart TD
 
 本 SKILL 有配套的 **MOSS-Image 工作流与本地 ComfyUI 生成流程**。
 
-SFW 版一次写好整批 JSON，再直接调用脚本生成；每份可单独设置参数，履历由脚本自动记录。全能力版暂时保留原有逐份接收流程。
+两版均一次写好整批 JSON，再直接调用脚本生成；每份可单独设置参数，履历由脚本自动记录。
 
 ### 首次出图，需要准备什么？
 
@@ -163,7 +163,7 @@ SFW 版一次写好整批 JSON，再直接调用脚本生成；每份可单独�
 | --- | --- | --- |
 | 首次配置表 | [CONFIG_PENDING.md](sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md) | [CONFIG_PENDING.md](full/ai-image-prompt/references/CONFIG_PENDING.md) |
 | 图片生成脚本说明 | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
-| 参数、默认值和组合规则 | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
+| 参数、默认值和组合规则 | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
 
 ## 性能记录
 

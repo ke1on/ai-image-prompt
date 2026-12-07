@@ -68,10 +68,8 @@
 ├─ LICENSE
 ├─ references\
 │  ├─ IMAGE.md
-│  ├─ CONFIG_PENDING.md             # 配置完成改名 CONFIG_READY.md
-│  └─ PARAMETERS.md
+│  └─ CONFIG_PENDING.md             # 配置完成改名 CONFIG_READY.md
 ├─ scripts\
-│  ├─ receive_prompts.py
 │  ├─ run_moss.py
 │  ├─ prompt_history.py
 │  └─ requirements.txt
@@ -107,22 +105,22 @@ SFW 版将安装文件夹替换为 `ai-image-prompt-sfw`。不能把作者仍在
 
 1. 补齐所有必需项；首次配置主动提醒上面的两款作者推荐风格、准确文件名和强度，已明确的选择不重复询问。用户未选择或跳过时风格不启用，胶片噪点默认开启；选择启用时，将准确相对名与确认强度同时落实到脚本默认链和 API 模板。
 2. 在 Skill 安装目录外备份当前通用版 `<当前选用版本安装目录>/SKILL.md` 和即将修改的脚本／API 模板，例如保存到 `C:\Users\<用户名>\.agents\backups\<当前选用技能名>\<时间>\`。不要覆盖已有备份，不要备份成另一个会被自动发现的 Skill。备份范围包括当前所选版本的原 SKILL.md、IMAGE.md 以及即将改动的依赖；不改另一版本，也不改用户其他技能。
-3. 在原安装位置创建针对本机的 `<当前选用版本安装目录>/SKILL.md`：完整保留原有写词规则与偏好，只加入本地生成入口；同时生成本机专用 IMAGE.md，仅保留脚本调用与结果处理说明；已确认配置表留在本文件，不再塞回 IMAGE.md。当前选用 SFW 版时，始终保留 ai-image-prompt-sfw 的名称与内容。
-4. 同步适配 `scripts/run_moss.py`、`scripts/receive_prompts.py`、`assets/template_workflow_moss4.json`：实例地址、ComfyUI 的 output 根目录与约定子目录、实际模型名称、加速与风格 LoRA 链、后处理开关必须真正生效。不要只改主文档而保留脚本中的作者路径或默认风格链。
-5. 模板、脚本、队列和批次以安装目录定位；输出图片以已确认的 ComfyUI 输出目录定位。命令使用已确定的 Python，并对有空格的路径正确加引号。
+3. 在原安装位置创建针对用户环境的 `<当前选用版本安装目录>/SKILL.md`：完整保留原有写词规则与偏好，只加入本地生成入口；同步适配 IMAGE.md 的解释器与路径来源，保留输入格式、全部参数及结果处理规则；已确认配置表留在本文件，不再塞回 IMAGE.md。当前选用 SFW 版时，始终保留 ai-image-prompt-sfw 的名称与内容。
+4. 同步适配 `scripts/run_moss.py`、`assets/template_workflow_moss4.json`：实例地址、ComfyUI 的 output 根目录与约定子目录、实际模型名称、加速与风格 LoRA 链、后处理开关必须真正生效。不要只改主文档而保留脚本中的作者路径或默认风格链。
+5. 模板、脚本和批次以安装目录定位；输出图片以已确认的 ComfyUI 输出目录定位。命令使用已确定的 Python，并对有空格的路径正确加引号。
 6. 用户已提供环境信息或明确委托查找后，才检查连接、准确模型名称、节点可用性与脚本依赖；不通过实际图片生成来偷做测试。用户明确要求试图时再提交。汇报配置结果及备份位置。
 7. 只有全部完成才把它标记为已配置；未完成时保留配置状态与已完成信息，不把缺失项当成配置成功。以后仅在用户更换环境或配置确实失效时重新配置。
 
 配置完成的最后一步：原子改名为同目录 `CONFIG_READY.md`，保留当前实际配置作为记录。当前目录只存在 READY 时，才允许进入正常出图流程。
 
 
-脚本全部参数、默认值和组合规则见 [PARAMETERS.md](PARAMETERS.md)；只在配置或需要修改生成参数时查阅。
+脚本输入格式、参数、默认值和组合规则见 [IMAGE.md](IMAGE.md)；只在配置或需要修改生成参数时查阅。
 
 
 打包版本的生成脚本中，`OUTPUT_ROOT = "CONFIGURE_COMFYUI_OUTPUT"` 是必须替换的占位值，`LORA_ROOTS = []` 需按本地模型根目录填写。确认的模型相对名称同时写入 API 模板；加速 LoRA 的准确相对名称必须同步写入生成脚本的 ACCEL。模板和脚本各自都有默认 LoRA 配置，必须保持一致。若不选风格，默认链只保留加速，不沿用作者的两款风格。所有路径占位符（含 IMAGE.md 中的 `<SKILL_DIR>`）替换为真实安装路径后才改名 READY。
 
 
-本机专用 IMAGE.md 必须保留文件名状态判断、会话与批次隔离、提交／交付和错误停止规则；只替换其中实际路径及解释器，不删除这些执行规则。当前是 SFW 包就始终只适配 ai-image-prompt-sfw 目录，绝不定位到另一版本或作者现用目录。
+适配后的 IMAGE.md 必须保留 JSON 四字段格式、文件名状态判断、会话与批次隔离、提交／交付和错误停止规则；只替换其中实际路径及解释器，不删除这些执行规则。当前是 SFW 包就始终只适配 ai-image-prompt-sfw 目录，绝不定位到另一版本或作者现用目录。
 
 
 路径约定：`<SKILL_DIR>` 始终指根目录 SKILL.md 所在文件夹，不是 references；状态文件只位于 references。首次配置的备份与写回必须使用 references/IMAGE.md、references/CONFIG_PENDING.md 和 assets/template_workflow_moss4.json 的实际位置。脚本依赖清单在 scripts/requirements.txt。

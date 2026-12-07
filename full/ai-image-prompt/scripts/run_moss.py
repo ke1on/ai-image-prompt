@@ -1,53 +1,33 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
-"""Run the MOSS-Image 4-step workflow on local ComfyUI.
-
-生成：
-  python run_moss.py --prompt "提示词" --count 2 [options]
-
-LoRA 嗅探（只列出确切名称，不生成）：
-  python run_moss.py --list-lora [关键词 ...]
-
-默认（与 moss极简 工作流一致，无需任何额外参数）：
-  moss_image_sft_int8_convrot + qwen3.5 文本编码器 + flux2-vae；
-  4 步 / cfg 1 / euler / simple；2:3 竖版 2MP（1184x1776）；GLSL 胶片噪点；
-  默认 LoRA：4步加速 1.0；风格 LoRA 在首次配置中按用户选择加入。
-  默认连续提交两次，种子独立随机；通过 WebSocket 等待全部完成，不轮询。
-  图片保存到配置的 ComfyUI output 根目录下 image/moss/<本地日期>/；首次部署必须填写 OUTPUT_ROOT。
-
-LoRA 调整：
-  --lora 名称片段[:强度]   可重复。名称片段走模糊匹配（唯一命中才生效）；
-                           命中默认 LoRA 时改其强度，否则追加到链尾。
-  --no-style               去掉两个风格 LoRA，保留 4 步加速。
-  --no-lora                关闭全部 LoRA（含加速）。
-
-其它可选参数：
-  --negative "..."         覆盖模板内置负面词
-  --count N               生成次数，默认 2
-  --steps N / --cfg N / --seed N / --sampler NAME / --scheduler NAME
-  --seed N               指定首张种子，后续按 N+1、N+2 递增
-  --aspect-ratio "3:2 (Photo)"   分辨率比例（ResolutionSelector 的完整选项名）
-  --megapixels N                  目标百万像素，默认 2
-  --landscape                     横版 3:2 快捷开关（与 --aspect-ratio 互斥）
-  --width W --height H            显式尺寸（必须同时给，自动取整到 16 的倍数）
-  --grain / --no-grain            胶片噪点后处理，默认开启（更真实，文件更大）
-
-全部完成后按提交顺序为每张输出 IMAGE: <url> 与 FILE: <绝对路径>；失败输出 ERROR: 并以非零码退出。
+r"""v3：读取最终批次 JSON 数组 → 全批校验 → 一次记履历 → 提交并等待。
+生成：python run_moss.py --batch-file <会话ID>_任务批次1.json --batch 1
+查名：python run_moss.py --list-lora [文件名关键词]
+作者参考（非安装默认；首次配置时按用户选择设置）：
+  moss\aaa加速\moss_sft_4step_chk60000_rank_64_lora_comfyui.safetensors，1.0；
+  moss\aaa风格\vibrant_style_natural.safetensors，0.6；
+  moss\aaa风格\kuukiikan_style_moss_v1-step0003200_3314586.safetensors，0.8。
+无接收器、无子代理、不重复存正文；参数见 references/IMAGE.md。
 """
-
+import copy
+import math
+import tempfile
 import argparse
 from contextlib import closing
 import json
 import os
 import random
+import re
 import sys
 import time
 import urllib.error
 import urllib.parse
 import urllib.request
 import uuid
+from pathlib import Path
 
 import websocket
+import prompt_history
 
 BASE = "http://127.0.0.1:8188"
 SKILL_DIR = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -56,7 +36,7 @@ OUTPUT_ROOT = "CONFIGURE_COMFYUI_OUTPUT"
 # /object_info 不可用时的本地回退扫描根；首次配置时填写。
 LORA_ROOTS = []
 
-# 模板里的默认 LoRA 链（节点 101/102/103），顺序即加载顺序。
+# 运行时默认 LoRA 链：从节点 101 起重建，顺序即加载顺序。
 ACCEL = "moss_sft_4step_chk60000_rank_64_lora_comfyui.safetensors"
 VIBRANT = "vibrant_style_natural.safetensors"
 KUKIIKAN = "kuukiikan_style_moss_v1-step0003200_3314586.safetensors"
@@ -220,7 +200,7 @@ def wait_for_images(ws, prompt_ids):
             fail("no output image found for prompt_id %s" % pid)
         results[pid] = images
         pending.remove(pid)
-    return [img for pid in prompt_ids for img in results[pid]]
+    return results
 
 
 def print_images(images):
@@ -239,129 +219,216 @@ def print_images(images):
         print("FILE: %s" % local)
 
 
-def main():
-    ap = argparse.ArgumentParser(description="Run the MOSS-Image 4-step workflow on local ComfyUI.")
-    ap.add_argument("--prompt", help="正向提示词（中英皆可，自然语言）")
-    ap.add_argument("--negative", default=None, help="覆盖模板内置负面词")
-    ap.add_argument("--steps", type=int, default=4)
-    ap.add_argument("--cfg", type=float, default=1.0)
-    ap.add_argument("--count", type=int, default=2, help="连续生成次数，默认 2")
-    ap.add_argument("--seed", type=int, default=None, help="默认每张独立随机；指定时后续按种子+1递增")
-    ap.add_argument("--sampler", default="euler")
-    ap.add_argument("--scheduler", default="simple")
-    ap.add_argument("--aspect-ratio", default=None, help="完整选项名，如 '3:2 (Photo)'")
-    ap.add_argument("--megapixels", type=float, default=None, help="默认 2")
-    ap.add_argument("--landscape", action="store_true", help="横版 3:2 快捷开关")
-    ap.add_argument("--width", type=int, default=None)
-    ap.add_argument("--height", type=int, default=None)
-    ap.add_argument("--grain", action=argparse.BooleanOptionalAction, default=True,
-                    help="胶片噪点后处理，默认开启（更真实，但 PNG 文件更大）；--no-grain 关闭")
-    ap.add_argument("--no-style", action="store_true", help="去掉两个风格 LoRA（保留 4 步加速）")
-    ap.add_argument("--no-lora", action="store_true", help="关闭全部 LoRA")
-    ap.add_argument("--lora", action="append", default=[], metavar="NAME[:STRENGTH]",
-                    help="启用/追加 LoRA，可重复；名称片段模糊匹配")
-    ap.add_argument("--list-lora", nargs="*", default=None, metavar="KEYWORD",
-                    help="只列出确切 LoRA 名（可加关键词过滤），不生成")
-    args = ap.parse_args()
 
-    if args.list_lora is not None:
-        cmd_list(args.list_lora)
-        return
+DEFAULT_PARAMS = {
+    "count": 2, "steps": 4, "cfg": 1.0, "seed": None,
+    "sampler": "euler", "scheduler": "simple", "negative": None,
+    "aspect_ratio": None, "megapixels": None, "landscape": False,
+    "width": None, "height": None, "grain": True,
+    "no_style": False, "no_lora": False, "lora": [],
+}
 
-    if not args.prompt:
-        fail("--prompt 为必填；仅列出 LoRA 请用 --list-lora")
-    if args.count < 1:
-        fail("--count 必须至少为 1")
-    if args.landscape and args.aspect_ratio:
-        fail("--landscape 与 --aspect-ratio 互斥")
-    if (args.width is None) != (args.height is None):
-        fail("--width 与 --height 必须同时给出")
-    if args.aspect_ratio is not None and args.aspect_ratio not in ASPECTS:
-        fail("未知比例 %r，可选：%s" % (args.aspect_ratio, " / ".join(ASPECTS)))
 
-    with open(TEMPLATE, encoding="utf-8") as f:
-        wf = json.load(f)
+def validate_params(raw, number):
+    if not isinstance(raw, dict) or set(raw) - set(DEFAULT_PARAMS):
+        fail("第 %d 份 params 不是对象或含未知参数" % number)
+    p = dict(DEFAULT_PARAMS, **raw)
+    for key in ("count", "steps", "width", "height"):
+        value = p[key]
+        if value is None and key in ("width", "height"):
+            continue
+        if type(value) is not int or value < 1:
+            fail("第 %d 份 %s 必须为正整数" % (number, key))
+    for key in ("cfg", "megapixels"):
+        value = p[key]
+        if value is None and key == "megapixels":
+            continue
+        if type(value) not in (int, float) or not math.isfinite(value) or value < 0 or (key == "megapixels" and value == 0):
+            fail("第 %d 份 %s 数值无效" % (number, key))
+    for key in ("grain", "landscape", "no_style", "no_lora"):
+        if type(p[key]) is not bool:
+            fail("第 %d 份 %s 必须为布尔值" % (number, key))
+    if p["seed"] is not None and (type(p["seed"]) is not int or p["seed"] < 0 or p["seed"] + p["count"] > 2 ** 64):
+        fail("第 %d 份 seed 超出无符号 64 位范围" % number)
+    for key in ("sampler", "scheduler"):
+        if not isinstance(p[key], str) or not p[key].strip():
+            fail("第 %d 份 %s 必须为非空字符串" % (number, key))
+    if p["negative"] is not None and not isinstance(p["negative"], str):
+        fail("第 %d 份 negative 必须为字符串" % number)
+    if p["aspect_ratio"] is not None and p["aspect_ratio"] not in ASPECTS:
+        fail("第 %d 份 aspect_ratio 必须为支持的完整名称" % number)
+    if p["landscape"] and p["aspect_ratio"] is not None:
+        fail("第 %d 份 landscape 与 aspect_ratio 互斥" % number)
+    if (p["width"] is None) != (p["height"] is None):
+        fail("第 %d 份 width、height 必须同时提供" % number)
+    if not isinstance(p["lora"], list) or any(not isinstance(s, str) or not s.strip() for s in p["lora"]):
+        fail("第 %d 份 lora 必须为非空字符串组成的数组" % number)
+    for spec in p["lora"]:
+        name, strength = parse_lora_spec(spec)
+        if not name or (strength is not None and not math.isfinite(strength)):
+            fail("第 %d 份 LoRA 名称或强度无效" % number)
+    return p
 
-    # LoRA 计划：默认链 → --no-style / --no-lora 裁剪 → --lora 覆盖或追加（模糊解析）。
-    available = list_loras() if args.lora else []
-    if args.no_lora:
-        loras = []
-    else:
-        loras = [(n, s) for n, s in DEFAULT_LORAS if not (args.no_style and n in STYLE_LORAS)]
-    for spec in args.lora:
-        raw, strength = parse_lora_spec(spec)
-        name = resolve_lora(raw, available)
-        for idx, (existing, old_strength) in enumerate(loras):
-            if existing == name:
-                if strength is not None:
-                    loras[idx] = (name, strength)
+
+def load_batch(path):
+    try:
+        items = json.loads(path.read_text(encoding="utf-8-sig"))
+    except (OSError, UnicodeError, ValueError):
+        fail("批次文件必须是可读取的 UTF-8 JSON 数组")
+    if not isinstance(items, list) or not items:
+        fail("批次必须为非空数组")
+    params = []
+    for number, item in enumerate(items, 1):
+        if not isinstance(item, dict) or set(item) != {"title", "prompt", "history", "params"}:
+            fail("第 %d 份必须包含且只包含 title、prompt、history、params" % number)
+        if any(not isinstance(item[k], str) or not item[k].strip() for k in ("title", "prompt", "history")):
+            fail("第 %d 份 title、prompt、history 必须为非空字符串" % number)
+        params.append(validate_params(item["params"], number))
+    return items, params
+
+
+def build_plan(template, item, p, available):
+    wf = copy.deepcopy(template)
+    loras = [] if p["no_lora"] else [(n, s) for n, s in DEFAULT_LORAS if not (p["no_style"] and n in STYLE_LORAS)]
+    for spec in p["lora"]:
+        name, strength = parse_lora_spec(spec)
+        name = resolve_lora(name, available)
+        for index, (old_name, old_strength) in enumerate(loras):
+            if old_name == name:
+                loras[index] = (name, old_strength if strength is None else strength)
                 break
         else:
             loras.append((name, 1.0 if strength is None else strength))
     rebuild_loras(wf, loras)
-
-    wf["3"]["inputs"]["text"] = args.prompt
-    if args.negative is not None:
-        wf["13"]["inputs"]["text"] = args.negative
-
-    seeds = ([args.seed + index for index in range(args.count)] if args.seed is not None
-             else random.sample(range(2 ** 63 - 1), args.count))
-    wf["2"]["inputs"].update({
-        "steps": args.steps,
-        "cfg": args.cfg,
-        "sampler_name": args.sampler,
-        "scheduler": args.scheduler,
-    })
-
-    # 尺寸：显式宽高优先；否则走 ResolutionSelector（横版快捷开关 / 比例 / 像素覆盖）。
-    if args.width is not None:
-        wf["6"]["inputs"]["width"] = round_multiple(args.width)
-        wf["6"]["inputs"]["height"] = round_multiple(args.height)
-        size_desc = "%dx%d（显式）" % (wf["6"]["inputs"]["width"], wf["6"]["inputs"]["height"])
+    wf["3"]["inputs"]["text"] = item["prompt"]
+    if p["negative"] is not None:
+        wf["13"]["inputs"]["text"] = p["negative"]
+    wf["2"]["inputs"].update(steps=p["steps"], cfg=p["cfg"], sampler_name=p["sampler"], scheduler=p["scheduler"])
+    if p["width"] is not None:
+        wf["6"]["inputs"].update(width=round_multiple(p["width"]), height=round_multiple(p["height"]))
         wf.pop("7", None)
     else:
-        if args.landscape:
+        if p["landscape"]:
             wf["7"]["inputs"]["aspect_ratio"] = "3:2 (Photo)"
-        elif args.aspect_ratio is not None:
-            wf["7"]["inputs"]["aspect_ratio"] = args.aspect_ratio
-        if args.megapixels is not None:
-            wf["7"]["inputs"]["megapixels"] = args.megapixels
-        size_desc = "%s @ %sMP" % (wf["7"]["inputs"]["aspect_ratio"], wf["7"]["inputs"]["megapixels"])
-
-    if not args.grain:
+        elif p["aspect_ratio"] is not None:
+            wf["7"]["inputs"]["aspect_ratio"] = p["aspect_ratio"]
+        if p["megapixels"] is not None:
+            wf["7"]["inputs"]["megapixels"] = p["megapixels"]
+    if not p["grain"]:
         wf.pop("474", None)
         wf["10"]["inputs"]["images"] = ["8", 0]
         wf["460"]["inputs"]["images"] = ["8", 0]
+    return wf
 
-    client_id = uuid.uuid4().hex
-    prefix = "image/moss/" + time.strftime("%Y-%m-%d/%H%M%S") + "_" + client_id
 
-    print("count=%d size=%s grain=%s" % (
-        args.count, size_desc, "off" if not args.grain else "on"
-    ), file=sys.stderr)
-    if loras:
-        print("LORA: " + " -> ".join("%s (%.2f)" % (n, s) for n, s in loras), file=sys.stderr)
-    else:
-        print("LORA: none", file=sys.stderr)
-
-    ws_url = BASE.replace("http://", "ws://").replace("https://", "wss://") + "/ws?clientId=" + client_id
+def save_state(path, state):
+    temporary = None
     try:
-        # 先连接再提交，避免快速完成的任务通知丢失。
+        with tempfile.NamedTemporaryFile(mode="w", encoding="utf-8", dir=path.parent,
+                                         prefix=path.name + ".", suffix=".tmp", delete=False) as f:
+            temporary = Path(f.name)
+            json.dump(state, f, ensure_ascii=False, indent=2)
+            f.write("\n")
+        os.replace(temporary, path)
+    finally:
+        if temporary is not None:
+            temporary.unlink(missing_ok=True)
+
+
+def main():
+    ap = argparse.ArgumentParser(description="v3 整批生图：参数放在每份 JSON 的 params 内")
+    mode = ap.add_mutually_exclusive_group(required=True)
+    mode.add_argument("--batch-file", help="最终留存 JSON 文件绝对路径")
+    mode.add_argument("--list-lora", nargs="*", metavar="关键词", help="只查 LoRA 实际文件名，不生成")
+    ap.add_argument("--session-id", help="归档 ID；无 CODEX_THREAD_ID 时由 agent 首轮自定并沿用；也可从文件名恢复")
+    ap.add_argument("--batch", type=int, help="正整数；同会话递增；未传则从文件名读取")
+    args = ap.parse_args()
+    if args.list_lora is not None:
+        cmd_list(args.list_lora)
+        return
+    refs = Path(SKILL_DIR) / "references"
+    if not (refs / "CONFIG_READY.md").is_file() or (refs / "CONFIG_PENDING.md").exists():
+        fail("环境未配置或配置状态冲突")
+    path = Path(args.batch_file).resolve()
+    identity = re.fullmatch(r"([A-Za-z0-9][A-Za-z0-9_-]{0,127})_任务批次([1-9][0-9]*)\.json", path.name)
+    # 优先显式 ID，其次客户端 ID；无客户端 ID 时沿用 agent 写入文件名的归档 ID。
+    if args.session_id is None:
+        args.session_id = os.environ.get("CODEX_THREAD_ID") or (identity.group(1) if identity else None)
+    if not args.session_id or not re.fullmatch(r"[A-Za-z0-9][A-Za-z0-9_-]{0,127}", args.session_id):
+        fail("需要有效归档 ID；无客户端 ID 时自定一次并沿用，写入 --session-id 或批次文件名")
+    if args.batch is None and identity:
+        args.batch = int(identity.group(2))
+    if args.batch is None or args.batch < 1:
+        fail("需要正整数批次号；传入 --batch 或使用规范批次文件名")
+    expected = Path(SKILL_DIR) / "data" / "prompt_batches" / ("%s_任务批次%d.json" % (args.session_id, args.batch))
+    if path != expected.resolve():
+        fail("输入必须直接写入最终留存路径：%s" % expected)
+    items, params = load_batch(path)
+    with open(TEMPLATE, encoding="utf-8") as f:
+        template = json.load(f)
+    available = list_loras() if any(p["lora"] for p in params) else []
+    # 所有项均构建成功才记录履历、连接 WebSocket 或提交任务。
+    plans = [build_plan(template, item, p, available) for item, p in zip(items, params)]
+    prompt_history.load_entries()
+    state_path = path.with_suffix(".run.json")
+    state = {"状态": "准备", "会话ID": args.session_id, "批次": args.batch, "已提交": [], "结果": []}
+    try:
+        with state_path.open("x", encoding="utf-8") as f:
+            json.dump(state, f, ensure_ascii=False)
+    except FileExistsError:
+        fail("本批已有执行记录；拒绝重复记履历或重提：%s" % state_path)
+    print("BATCH: %s" % path, flush=True)
+    try:
+        added, _ = prompt_history.add_items([{"标题": i["title"], "概括": i["history"]} for i in items])
+        state["状态"] = "履历已记录"
+        save_state(state_path, state)
+        print("HISTORY: %d 条" % added, flush=True)
+        total = sum(p["count"] for p in params)
+        random_seeds = iter(random.sample(range(2 ** 63 - 1), total))
+        client_id = uuid.uuid4().hex
+        prefix = "image/moss/" + time.strftime("%Y-%m-%d/%H%M%S") + "_" + client_id
+        ws_url = BASE.replace("http://", "ws://").replace("https://", "wss://") + "/ws?clientId=" + client_id
+        groups = []
         with closing(websocket.create_connection(ws_url, timeout=30)) as ws:
             ws.settimeout(None)
-            prompt_ids = []
-            for index, seed in enumerate(seeds, 1):
-                wf["2"]["inputs"]["seed"] = seed
-                wf["10"]["inputs"]["filename_prefix"] = "%s_%02d" % (prefix, index)
-                pid = submit_prompt(wf, client_id)
-                prompt_ids.append(pid)
-                print("TASK: %d/%d prompt_id=%s seed=%d" % (index, args.count, pid, seed),
-                      file=sys.stderr, flush=True)
-            images = wait_for_images(ws, prompt_ids)
-    except Exception as e:
-        fail("generation failed: %s" % e)
-    print_images(images)
+            state["状态"] = "提交中"
+            for number, (wf, p) in enumerate(zip(plans, params), 1):
+                ids = []
+                for index in range(p["count"]):
+                    seed = next(random_seeds) if p["seed"] is None else p["seed"] + index
+                    wf["2"]["inputs"]["seed"] = seed
+                    wf["10"]["inputs"]["filename_prefix"] = "%s_p%02d_%02d" % (prefix, number, index + 1)
+                    pid = submit_prompt(wf, client_id)
+                    ids.append(pid)
+                    state["已提交"].append({"编号": number, "任务ID": pid, "seed": seed})
+                    save_state(state_path, state)
+                groups.append(ids)
+            state["状态"] = "等待结果"
+            save_state(state_path, state)
+            print("SUBMITTED: %d 份；%d 张" % (len(items), total), flush=True)
+            results = wait_for_images(ws, [pid for group in groups for pid in group])
+        for number, (item, ids) in enumerate(zip(items, groups), 1):
+            images = [img for pid in ids for img in results[pid]]
+            state["结果"].append({"编号": number, "标题": item["title"], "图片": images})
+        state["状态"] = "完成"
+        save_state(state_path, state)
+        for result in state["结果"]:
+            print("RESULT: %d %s" % (result["编号"], result["标题"]), flush=True)
+            print_images(result["图片"])
+        print("COMPLETE: %d 份；%d 张" % (len(items), total), flush=True)
+    except BaseException:
+        state["状态"] = "失败或中断"
+        save_state(state_path, state)
+        raise
 
 
 if __name__ == "__main__":
-    main()
+    for stream in (sys.stdout, sys.stderr):
+        if hasattr(stream, "reconfigure"):
+            stream.reconfigure(encoding="utf-8", errors="replace")
+    try:
+        main()
+    except KeyboardInterrupt:
+        fail("已中断；已提交的任务可能继续，禁止自动重提")
+    except Exception as exc:
+        fail("%s；不自动重试" % exc)

@@ -134,7 +134,7 @@ flowchart TD
 
 This Skill includes a **MOSS-Image workflow and generation scripts for local ComfyUI**.
 
-The SFW version writes the whole batch to JSON, then calls the generation script directly. Each prompt can have its own parameters, and the script records the brief history automatically. The full version currently keeps its existing one-at-a-time receiver flow.
+Both versions write the whole batch to JSON, then call the generation script directly. Each prompt can have its own parameters, and the script records the brief history automatically.
 
 ### What do you need for your first generation?
 
@@ -165,7 +165,7 @@ Once you explicitly ask it to configure the workflow, it backs up the original a
 | --- | --- | --- |
 | Initial configuration sheet | [CONFIG_PENDING.md](sfw/ai-image-prompt-sfw/references/CONFIG_PENDING.md) | [CONFIG_PENDING.md](full/ai-image-prompt/references/CONFIG_PENDING.md) |
 | Generation script guide | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
-| Parameters, defaults, and combinations | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [PARAMETERS.md](full/ai-image-prompt/references/PARAMETERS.md) |
+| Parameters, defaults, and combinations | [IMAGE.md](sfw/ai-image-prompt-sfw/references/IMAGE.md) | [IMAGE.md](full/ai-image-prompt/references/IMAGE.md) |
 
 ## Performance notes
 
