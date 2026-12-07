@@ -1,0 +1,23 @@
+README.md
+  s_8c9ff4100aca16::t_82da38d67711ae 99-104
+  s_8c9ff4100aca16::t_848f4f3842d07a 58,61-83,86-87,89,91-92,95,105-107
+README.en.md
+  s_8c9ff4100aca16::t_82da38d67711ae 101-106
+  s_8c9ff4100aca16::t_d9d6321b7e3ac0 60,63-85,88-89,91,93-94,97,107-109
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "19eb2434c4659f4ad424507a217995be425fa75b",
+  "prompts": {},
+  "sessions": {
+    "s_8c9ff4100aca16": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a2473d-ac08-7612-a332-e5b4afd6c84b",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
