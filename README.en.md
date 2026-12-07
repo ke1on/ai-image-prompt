@@ -19,23 +19,19 @@ It writes natural-language prompts for image models such as [MOSS-Image](https:/
 
 Invoke your chosen version by its skill name, or ask your agent to read its `SKILL.md`. The history helper requires Python 3.10+ with no third-party Python dependencies. The extra setup for local generation is covered below.
 
-## What's different?
+### **What's different?**
 
-A lot of conventional Skills love pages and pages of rules: do this, don't do that. In practice, all that does is box the AI in and turn it into a fill-in-the-blanks machine. The resulting prompts feel like piles of unrelated elements, with all the warmth of probabilities and weights.
+Conventional Skills tend to go on at length about rules and options, which ends up limiting what the AI can do. No Skill can cover every style anyway. The more rules and options you pile on, the easier it is to turn the AI into a cold fill-in-the-blanks machine. The resulting prompts feel like heaps of unrelated elements, a soulless jumble of probabilities and weights.
 
-So I stick to three things and let the AI run with the rest.
+So I only lay out four aspects:
 
-### 1. Creativity and freshness
-
-Start with a feeling or a spark of inspiration.
-
-### 2. The image has to make sense
-
-Build the elements out of that feeling or inspiration. There should be a traceable chain of logic explaining why each element is there.
-
-### 3. Personal taste and xp (yes, your kinks)
-
-I've baked mine into the Skill. If they're not your thing, change them. Highly recommended.
+> 1. Basic prompt-writing rules and practical techniques
+>
+> 2. How to keep the image logically coherent
+>
+> 3. How to keep bringing the user fresh ideas
+>
+> 4. Personal xp (yes, my kinks)
 
 *“xp” is Chinese internet shorthand for 性癖: kinks or sexual preferences.*
 
