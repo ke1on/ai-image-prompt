@@ -55,25 +55,55 @@
 
 ## 作品展示
 
-下面是作者提供的六张生成示例。画廊默认收起，可按需展开；点击预览图可查看原始 PNG。最终成图与所用模型、LoRA 和采样参数共同有关。
+这次是《怪物猎人》Coser 大聚会：吃饭、赶场、躲雨，再一起玩个痛快。九张选图，来自两轮生成。点击预览图可查看原尺寸 PNG。
 
 <details>
-<summary><strong>展开作品画廊 · 6 张</strong></summary>
+<summary><strong>展开作品画廊 · 9 张</strong></summary>
+
+<p align="center"><strong>猎人们，先吃饭！</strong></p>
 
 <p align="center">
-  <a href="assets/showcase/paddy-dragon.png"><img src="assets/showcase/paddy-dragon-preview.jpg" width="250" alt="稻田暮色" title="稻田暮色"></a>
-  <a href="assets/showcase/golden-cavern.png"><img src="assets/showcase/golden-cavern-preview.jpg" width="250" alt="黄金洞窟" title="黄金洞窟"></a>
-  <a href="assets/showcase/flower-meadow.png"><img src="assets/showcase/flower-meadow-preview.jpg" width="250" alt="花海晴光" title="花海晴光"></a>
-</p>
-<p align="center">
-  <a href="assets/showcase/snowy-shrine.png"><img src="assets/showcase/snowy-shrine-preview.jpg" width="250" alt="雪夜篝火" title="雪夜篝火"></a>
-  <a href="assets/showcase/underwater-ruins.png"><img src="assets/showcase/underwater-ruins-preview.jpg" width="250" alt="水下遗迹" title="水下遗迹"></a>
-  <a href="assets/showcase/market-chase.png"><img src="assets/showcase/market-chase-preview.jpg" width="250" alt="市集追逐" title="市集追逐"></a>
+  <a href="assets/showcase/hunters-feast.png"><img src="assets/showcase/hunters-feast-preview.jpg" width="800" alt="猎人们，先吃饭！" title="猎人们，先吃饭！"></a>
 </p>
 
-<p align="center"><sub>稻田暮色 · 黄金洞窟 · 花海晴光 · 雪夜篝火 · 水下遗迹 · 市集追逐</sub></p>
+<p align="center"><strong>换个地方，像拍大片一样</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/desert-expedition.png"><img src="assets/showcase/desert-expedition-preview.jpg" width="800" alt="沙海集结" title="沙海集结"></a>
+</p>
+
+<p align="center"><strong>赶场路上，也有小故事</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/backstage-earring.png"><img src="assets/showcase/backstage-earring-preview.jpg" width="245" alt="出场前的小事" title="出场前的小事"></a>
+  <a href="assets/showcase/rainy-umbrella.png"><img src="assets/showcase/rainy-umbrella-preview.jpg" width="245" alt="同撑一把伞" title="同撑一把伞"></a>
+  <a href="assets/showcase/convention-escalator.png"><img src="assets/showcase/convention-escalator-preview.jpg" width="273" alt="全员到齐" title="全员到齐"></a>
+</p>
+
+<p align="center"><strong>装备穿好了，玩什么都行</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/ice-rink.png"><img src="assets/showcase/ice-rink-preview.jpg" width="395" alt="冰场慢慢来" title="冰场慢慢来"></a>
+  <a href="assets/showcase/climbing-wall.png"><img src="assets/showcase/climbing-wall-preview.jpg" width="395" alt="攀岩也要穿装备" title="攀岩也要穿装备"></a>
+</p>
+
+<p align="center">
+  <a href="assets/showcase/dragon-wing-party.png"><img src="assets/showcase/dragon-wing-party-preview.jpg" width="315" alt="龙翼派对" title="龙翼派对"></a>
+  <a href="assets/showcase/arcade-challenge.png"><img src="assets/showcase/arcade-challenge-preview.jpg" width="473" alt="来一拳！" title="来一拳！"></a>
+</p>
+
+<p align="center"><sub>冰场 · 攀岩 · 龙翼派对 · 街机挑战</sub></p>
 
 </details>
+
+### 实际操作截图（测试版）
+
+给出需求，返回成图。下面是作者的一次实际操作截图。
+
+<p align="center">
+  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="测试版实际操作：怪物猎人 Coser 聚餐"></a>
+</p>
+
 
 ## 工作流程
 

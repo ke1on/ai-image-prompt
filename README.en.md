@@ -57,25 +57,55 @@ Just give it the number of prompts, a theme or character concept, a few wishes, 
 
 ## Showcase
 
-Six generation examples supplied by the author. The gallery is collapsed by default; expand it when you want to browse. Click any preview for the original PNG. Results also depend on the model, LoRAs, and sampling settings used.
+A Monster Hunter cosplay gathering: dinner, convention crowds, a shared umbrella, and some time to play. Nine picks from two generation batches. Click any preview for the full-size PNG.
 
 <details>
-<summary><strong>Open the gallery · 6 images</strong></summary>
+<summary><strong>Open the gallery · 9 images</strong></summary>
+
+<p align="center"><strong>Hunters, dinner first!</strong></p>
 
 <p align="center">
-  <a href="assets/showcase/paddy-dragon.png"><img src="assets/showcase/paddy-dragon-preview.jpg" width="250" alt="Dusk in the paddies" title="Dusk in the paddies"></a>
-  <a href="assets/showcase/golden-cavern.png"><img src="assets/showcase/golden-cavern-preview.jpg" width="250" alt="Golden cavern" title="Golden cavern"></a>
-  <a href="assets/showcase/flower-meadow.png"><img src="assets/showcase/flower-meadow-preview.jpg" width="250" alt="Sunlit meadow" title="Sunlit meadow"></a>
-</p>
-<p align="center">
-  <a href="assets/showcase/snowy-shrine.png"><img src="assets/showcase/snowy-shrine-preview.jpg" width="250" alt="Firelight in the snow" title="Firelight in the snow"></a>
-  <a href="assets/showcase/underwater-ruins.png"><img src="assets/showcase/underwater-ruins-preview.jpg" width="250" alt="Underwater ruins" title="Underwater ruins"></a>
-  <a href="assets/showcase/market-chase.png"><img src="assets/showcase/market-chase-preview.jpg" width="250" alt="Market chase" title="Market chase"></a>
+  <a href="assets/showcase/hunters-feast.png"><img src="assets/showcase/hunters-feast-preview.jpg" width="800" alt="Hunters, dinner first!" title="Hunters, dinner first!"></a>
 </p>
 
-<p align="center"><sub>Dusk in the paddies · Golden cavern · Sunlit meadow · Firelight in the snow · Underwater ruins · Market chase</sub></p>
+<p align="center"><strong>A change of scenery</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/desert-expedition.png"><img src="assets/showcase/desert-expedition-preview.jpg" width="800" alt="Across the dunes" title="Across the dunes"></a>
+</p>
+
+<p align="center"><strong>Little moments between appearances</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/backstage-earring.png"><img src="assets/showcase/backstage-earring-preview.jpg" width="245" alt="One last detail" title="One last detail"></a>
+  <a href="assets/showcase/rainy-umbrella.png"><img src="assets/showcase/rainy-umbrella-preview.jpg" width="245" alt="Sharing an umbrella" title="Sharing an umbrella"></a>
+  <a href="assets/showcase/convention-escalator.png"><img src="assets/showcase/convention-escalator-preview.jpg" width="273" alt="Everyone is here" title="Everyone is here"></a>
+</p>
+
+<p align="center"><strong>All geared up for a little fun</strong></p>
+
+<p align="center">
+  <a href="assets/showcase/ice-rink.png"><img src="assets/showcase/ice-rink-preview.jpg" width="395" alt="Taking it slow on the ice" title="Taking it slow on the ice"></a>
+  <a href="assets/showcase/climbing-wall.png"><img src="assets/showcase/climbing-wall-preview.jpg" width="395" alt="Armored and climbing" title="Armored and climbing"></a>
+</p>
+
+<p align="center">
+  <a href="assets/showcase/dragon-wing-party.png"><img src="assets/showcase/dragon-wing-party-preview.jpg" width="315" alt="Dragon-wing party" title="Dragon-wing party"></a>
+  <a href="assets/showcase/arcade-challenge.png"><img src="assets/showcase/arcade-challenge-preview.jpg" width="473" alt="One good punch!" title="One good punch!"></a>
+</p>
+
+<p align="center"><sub>Ice skating · Climbing · Dragon-wing party · Arcade challenge</sub></p>
 
 </details>
+
+### In actual use (test version)
+
+A request followed by generated images. Below is a screenshot from an actual run by the author.
+
+<p align="center">
+  <a href="assets/local-sfw-v3-in-action.png"><img src="assets/local-sfw-v3-in-action.png" width="720" alt="Test version in actual use: a Monster Hunter cosplay dinner"></a>
+</p>
+
 
 ## Workflow
 
