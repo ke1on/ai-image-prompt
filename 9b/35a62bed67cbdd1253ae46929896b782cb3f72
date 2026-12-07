@@ -1,0 +1,19 @@
+full/ai-image-prompt/scripts/prompt_history.py
+  s_7d9c3aef58a4ab::t_e685434b16efe6 27
+---
+{
+  "schema_version": "authorship/3.0.0",
+  "git_ai_version": "1.7.7",
+  "base_commit_sha": "9b35a62bed67cbdd1253ae46929896b782cb3f72",
+  "prompts": {},
+  "sessions": {
+    "s_7d9c3aef58a4ab": {
+      "agent_id": {
+        "tool": "codex",
+        "id": "01a25022-7dc0-7d10-9f3f-422741f6569e",
+        "model": "gpt-6.1-sol"
+      },
+      "human_author": "ke1on <2945360136@qq.com>"
+    }
+  }
+}
